@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAPA MATSAGISA — Humas Digital MTs. Negeri 1 Boalemo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        display: ['Outfit', 'Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Colorful Teenage Mesh Background */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(168, 85, 247, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.14) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(251, 191, 36, 0.12) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        .dark body {
+            background-image:
+                radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.18) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.15) 0px, transparent 50%);
+        }
+
+        /* Smooth Fade In */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out both;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Seamless Running Text Marquee */
+        .marquee-wrapper {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            width: 100%;
+        }
+        .marquee-track {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            gap: 3rem;
+            min-width: 100%;
+            animation: marqueeScroll var(--marquee-duration, 24s) linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Pulse Recording Animation */
+        .rec-pulse {
+            animation: recPulse 1.2s ease-in-out infinite;
+        }
+        @keyframes recPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.7; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(236, 72, 153, 0.6); }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 overflow-x-hidden">
+
+    <!-- LIVE RUNNING TEXT BANNER (CUSTOMIZABLE BY ADMIN) -->
+    <div id="top-banner" class="bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 text-white text-xs sm:text-sm py-2 px-3 font-semibold shadow-sm overflow-hidden transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center gap-3">
+            <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur text-[10px] sm:text-xs font-extrabold tracking-wide uppercase">
+                <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
+                INFO LIVE
+            </span>
+            <div class="marquee-wrapper flex-1">
+                <div id="running-text-track" class="marquee-track" style="--marquee-duration: 24s;">
+                    <span id="banner-text-1" class="whitespace-nowrap">Selamat datang di SAPA MATSAGISA — Portal Humas Digital MTs. Negeri 1 Boalemo!</span>
+                    <span class="opacity-60">✦</span>
+                    <span id="banner-text-2" class="whitespace-nowrap">Selamat datang di SAPA MATSAGISA — Portal Humas Digital MTs. Negeri 1 Boalemo!</span>
+                    <span class="opacity-60">✦</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/85 backdrop-blur-xl border-b border-violet-100 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <button onclick="navigate('home')" class="flex items-center gap-3 text-left group">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-600 via-fuchsia-500 to-amber-400 p-[2px] shadow-lg shadow-fuchsia-500/25 group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full rounded-[14px] bg-white dark:bg-slate-900 flex items-center justify-center">
+                        <span class="font-display font-black text-lg bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 bg-clip-text text-transparent">M1</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="nav-app-name" class="font-display font-black text-base sm:text-lg tracking-tight bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 bg-clip-text text-transparent">SAPA MATSAGISA</span>
+                        <span id="live-sync-badge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            LIVE
+                        </span>
+                    </div>
+                    <p id="nav-school-name" class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">MTs. Negeri 1 Boalemo</p>
+                </div>
+            </button>
+
+            <!-- Desktop Quick Nav -->
+            <nav class="hidden xl:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-2xl border border-slate-200/70 dark:border-slate-700/70">
+                <button onclick="navigate('home')" data-nav="home" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all">Beranda</button>
+                <button onclick="navigate('curhat')" data-nav="curhat" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all">Curhat Dong</button>
+                <button onclick="navigate('lapor')" data-nav="lapor" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all">Lapor!</button>
+                <button onclick="navigate('rating')" data-nav="rating" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all">Rating Guru</button>
+                <button onclick="navigate('mading')" data-nav="mading" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all">Mading</button>
+                <button onclick="navigate('news')" data-nav="news" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all">News</button>
+                <button onclick="navigate('pengumuman')" data-nav="pengumuman" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all">Pengumuman</button>
+                <button onclick="navigate('lacak')" data-nav="lacak" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all">Lacak Tiket</button>
+            </nav>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2">
+                <!-- Dark Mode Toggle -->
+                <button onclick="toggleDarkMode()" aria-label="Ganti Tema" class="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-violet-100 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 flex items-center justify-center transition-all border border-slate-200 dark:border-slate-700">
+                    <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+                <!-- Admin Button -->
+                <button onclick="openAdminAccess()" class="px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white text-xs font-extrabold shadow-md shadow-violet-500/25 flex items-center gap-2 transition-all active:scale-95">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span id="admin-btn-label">Admin</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile / Tablet Scrollable Nav Strip -->
+        <div class="xl:hidden border-t border-slate-100 dark:border-slate-800/80 px-3 py-2 overflow-x-auto no-scrollbar">
+            <div class="flex items-center gap-1.5 min-w-max">
+                <button onclick="navigate('home')" data-nav="home" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all">🏠 Beranda</button>
+                <button onclick="navigate('curhat')" data-nav="curhat" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all">💬 Curhat</button>
+                <button onclick="navigate('lapor')" data-nav="lapor" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all">🚨 Lapor</button>
+                <button onclick="navigate('saran')" data-nav="saran" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all">💡 Saran</button>
+                <button onclick="navigate('surat')" data-nav="surat" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all">✉️ Surat</button>
+                <button onclick="navigate('rating')" data-nav="rating" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all">⭐ Rating Guru</button>
+                <button onclick="navigate('mading')" data-nav="mading" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all">🎨 Mading</button>
+                <button onclick="navigate('news')" data-nav="news" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all">📰 News</button>
+                <button onclick="navigate('pengumuman')" data-nav="pengumuman" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all">📢 Pengumuman</button>
+                <button onclick="navigate('lacak')" data-nav="lacak" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all">🔍 Lacak</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <!-- Dynamic views rendered here -->
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-12 border-t border-violet-100 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-display font-extrabold text-sm bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 bg-clip-text text-transparent">
+                    SAPA MATSAGISA — Humas Digital MTs. Negeri 1 Boalemo
+                </p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    Dikembangkan oleh <span id="footer-dev-name" class="font-bold text-slate-700 dark:text-slate-200">Syahril Nur, S.Pd., M.Pd., Gr.</span>
+                </p>
+            </div>
+            <div class="flex items-center gap-2">
+                <a id="footer-wa-link" href="https://wa.me/6281244001234" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm transition-all">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    WhatsApp Humas
+                </a>
+                <button onclick="navigate('lacak')" class="px-4 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-violet-100 dark:hover:bg-slate-700 text-xs font-extrabold transition-all">
+                    Lacak Tiket
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CUSTOM MODAL OVERLAY -->
+    <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div id="modal-box" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden fade-in my-auto">
+            <!-- Modal content injected here -->
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- MAIN APPLICATION SCRIPT (WITH LIVE CLOUD FIRESTORE SYNC) -->
+    <script>
+        let firestoreApi = null;
+
+        // =========================================================================
+        // 1. DAFTAR RESMI 33 GURU MTs. NEGERI 1 BOALEMO (RATING AWAL = 0)
+        // =========================================================================
+        const INITIAL_TEACHERS = [
+            { id: 'G02', nama: 'Fitriyanti Rauf, S.Pd', mapel: 'Guru Matematika', avatarColor: 'from-violet-500 to-purple-600', ratings: [], reviews: [] },
+            { id: 'G03', nama: 'Felda Ente, S.Pd', mapel: 'Guru Bahasa Indonesia', avatarColor: 'from-pink-500 to-rose-500', ratings: [], reviews: [] },
+            { id: 'G04', nama: 'Syahril Nur, S.Pd., M.Pd., Gr.', mapel: 'Guru Bahasa Inggris', avatarColor: 'from-cyan-500 to-blue-600', ratings: [], reviews: [] },
+            { id: 'G05', nama: 'Sartika Hauko, S.Pd', mapel: 'Guru BK', avatarColor: 'from-emerald-500 to-teal-500', ratings: [], reviews: [] },
+            { id: 'G06', nama: 'Alvitra Z. Arief, S.Pd', mapel: 'Guru BK', avatarColor: 'from-amber-500 to-orange-500', ratings: [], reviews: [] },
+            { id: 'G07', nama: 'Serlin Lauha, S.Pd', mapel: 'Guru Bahasa Indonesia', avatarColor: 'from-fuchsia-500 to-pink-600', ratings: [], reviews: [] },
+            { id: 'G08', nama: 'Ismail Usman, S.Pd.I', mapel: "Guru Al Qur'an Hadits", avatarColor: 'from-teal-500 to-emerald-600', ratings: [], reviews: [] },
+            { id: 'G09', nama: 'Pomi Karim, S.Pd.I', mapel: "Guru Al Qur'an Hadits", avatarColor: 'from-indigo-500 to-violet-600', ratings: [], reviews: [] },
+            { id: 'G10', nama: 'Arlan Helingo, SH', mapel: 'Guru Pendidikan Pancasila', avatarColor: 'from-rose-500 to-red-600', ratings: [], reviews: [] },
+            { id: 'G11', nama: 'Yanti Ismail, S.Pd.I', mapel: 'Guru Fiqih', avatarColor: 'from-sky-500 to-cyan-600', ratings: [], reviews: [] },
+            { id: 'G12', nama: 'Ewith Revalya Popodu, S.Pd', mapel: 'Guru Seni', avatarColor: 'from-purple-500 to-fuchsia-600', ratings: [], reviews: [] },
+            { id: 'G13', nama: 'Moh. Afandi R. Tahir, S.Pd', mapel: 'Guru Matematika', avatarColor: 'from-blue-500 to-indigo-600', ratings: [], reviews: [] },
+            { id: 'G14', nama: 'Yunita Fardhani, S.Si', mapel: 'Guru IPA', avatarColor: 'from-emerald-500 to-lime-500', ratings: [], reviews: [] },
+            { id: 'G15', nama: 'Nolvi Moli, S.Pd', mapel: 'Guru IPS', avatarColor: 'from-orange-500 to-amber-500', ratings: [], reviews: [] },
+            { id: 'G16', nama: 'Alwan, S.Pd', mapel: 'Guru Bahasa Inggris', avatarColor: 'from-cyan-500 to-teal-600', ratings: [], reviews: [] },
+            { id: 'G17', nama: 'Isnan Kakilo, S.Ag', mapel: 'Guru Akidah Akhlak', avatarColor: 'from-violet-600 to-indigo-600', ratings: [], reviews: [] },
+            { id: 'G18', nama: 'Zulkili Mantulangi, S.S', mapel: 'Guru Bahasa Inggris', avatarColor: 'from-pink-500 to-fuchsia-600', ratings: [], reviews: [] },
+            { id: 'G19', nama: 'Abdul Rahman, S.Pd', mapel: 'Guru IPS', avatarColor: 'from-amber-500 to-yellow-500', ratings: [], reviews: [] },
+            { id: 'G20', nama: 'Rismayanti, S.Pd', mapel: 'Guru Bahasa Indonesia', avatarColor: 'from-rose-500 to-pink-500', ratings: [], reviews: [] },
+            { id: 'G21', nama: 'Ulin Harun, S.Pd', mapel: 'Guru Bahasa Indonesia', avatarColor: 'from-fuchsia-500 to-purple-600', ratings: [], reviews: [] },
+            { id: 'G22', nama: "Samsudin Ma'ruf, S.Pd", mapel: 'Guru Fiqih', avatarColor: 'from-teal-500 to-cyan-600', ratings: [], reviews: [] },
+            { id: 'G23', nama: 'Masrulkhalis, S.Pd', mapel: 'Guru Matematika', avatarColor: 'from-indigo-500 to-blue-600', ratings: [], reviews: [] },
+            { id: 'G24', nama: 'Fatma Abas, S.Pd', mapel: 'Guru IPA', avatarColor: 'from-green-500 to-emerald-600', ratings: [], reviews: [] },
+            { id: 'G25', nama: 'Yayun Sau, S.Pd', mapel: 'Guru IPS', avatarColor: 'from-orange-500 to-rose-500', ratings: [], reviews: [] },
+            { id: 'G26', nama: 'Abdul Rasyid Zakaria, S.Si', mapel: 'Guru IPA', avatarColor: 'from-sky-500 to-blue-600', ratings: [], reviews: [] },
+            { id: 'G27', nama: 'Monira Maruwae, S.Pd', mapel: 'Guru Akidah Akhlak', avatarColor: 'from-purple-500 to-violet-600', ratings: [], reviews: [] },
+            { id: 'G28', nama: 'Hartono Hamid, M.Pd', mapel: 'Guru Bahasa Arab', avatarColor: 'from-emerald-600 to-teal-600', ratings: [], reviews: [] },
+            { id: 'G29', nama: 'Selfiyanti Uno, S.Pd', mapel: 'Guru Bahasa Arab', avatarColor: 'from-pink-500 to-rose-600', ratings: [], reviews: [] },
+            { id: 'G30', nama: 'Dra. Sutriani Soim', mapel: 'Guru Pendidikan Pancasila', avatarColor: 'from-red-500 to-orange-500', ratings: [], reviews: [] },
+            { id: 'G31', nama: 'Nurain Nangi, S.Ag', mapel: 'Guru SKI', avatarColor: 'from-amber-600 to-orange-600', ratings: [], reviews: [] },
+            { id: 'G32', nama: 'Surayun Biga, S.Pd', mapel: 'Guru Bahasa Arab', avatarColor: 'from-cyan-600 to-sky-600', ratings: [], reviews: [] },
+            { id: 'G33', nama: 'Djaria Nai, S.Pd', mapel: 'Guru IPS', avatarColor: 'from-violet-500 to-fuchsia-500', ratings: [], reviews: [] },
+            { id: 'G34', nama: 'Zainun Mozin, S.Pd', mapel: 'Guru IPS', avatarColor: 'from-blue-600 to-cyan-500', ratings: [], reviews: [] }
+        ];
+
+        const RUNNING_TEXT_THEMES = {
+            violet:  'from-violet-600 via-fuchsia-500 to-cyan-500',
+            ocean:   'from-blue-600 via-cyan-500 to-teal-400',
+            sunset:  'from-rose-500 via-orange-500 to-amber-400',
+            emerald: 'from-emerald-600 via-teal-500 to-lime-500',
+            urgent:  'from-red-600 via-rose-600 to-orange-500'
+        };
+
+        // =========================================================================
+        // 2. STATE APLIKASI & VOICE RECORDER / UPLOAD STATE
+        // =========================================================================
+        const USER_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyAPXfKhMaEhhqCNBgjAS4xMZmR17xnAbPw",
+            authDomain: "sapa-matsagisa.firebaseapp.com",
+            projectId: "sapa-matsagisa",
+            storageBucket: "sapa-matsagisa.firebasestorage.app",
+            messagingSenderId: "644350795830",
+            appId: "1:644350795830:web:445365fa3e3f7e7a6a3897"
+        };
+
+        const LOCAL_STORAGE_KEY = 'sapa_matsagisa_offline_cache_v1';
+        const THEME_STORAGE_KEY = 'sapa_matsagisa_dark_mode';
+
+        let db = null;
+        let cloudReady = false;
+        const liveChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('sapa-matsagisa-live-sync') : null;
+
+        // Voice Note Recorder State
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordedAudioBase64 = '';
+        let recordedAudioDuration = 0;
+        let recordTimerInterval = null;
+        let isRecording = false;
+
+        // Pending uploaded images for Admin
+        let pendingMadingImage = '';
+        let pendingNewsImage = '';
+
+        const appState = {
+            currentView: 'home',
+            darkMode: false,
+            isAdminLoggedIn: false,
+            adminTab: 'overview',
+            teacherSearch: '',
+            teacherMapelFilter: 'Semua',
+            madingFilter: 'Semua',
+            newsFilter: 'Semua',
+            lastTrackedCode: '',
+            settings: {
+                appName: 'SAPA MATSAGISA',
+                schoolName: 'MTs. Negeri 1 Boalemo',
+                tagline: 'Sistem Aspirasi, Pelayanan & Apresiasi Remaja Madrasah',
+                developer: 'Syahril Nur, S.Pd., M.Pd., Gr.',
+                whatsapp: '6281244001234',
+                bannerText: 'Selamat datang di SAPA MATSAGISA — Portal Humas Digital MTs. Negeri 1 Boalemo! Kini tersedia Curhat via Voice Note, Mading Digital, Pengumuman & Matsagisa News Live!',
+                runningTextEnabled: true,
+                runningTextSpeed: 24,
+                runningTextTheme: 'violet',
+                sheetWebhookUrl: '',
+                autoPushSheet: false,
+                lastSync: 'Tersinkronisasi Live'
+            },
+            teachers: JSON.parse(JSON.stringify(INITIAL_TEACHERS)),
+            curhatList: [],
+            laporList: [],
+            saranList: [],
+            suratList: [],
+            announcements: [
+                {
+                    id: 'A1',
+                    createdAt: Date.now() - 3600000,
+                    judul: 'Peluncuran Resmi Portal Humas Digital SAPA MATSAGISA',
+                    kategori: 'Humas',
+                    prioritas: 'Penting',
+                    tanggal: 'Hari Ini',
+                    isi: 'Seluruh siswa, guru, dan orang tua MTs. Negeri 1 Boalemo kini dapat memanfaatkan SAPA MATSAGISA untuk curhat rahasia (teks/VN), laporan cepat, kirim surat ke guru, serta mengikuti Mading & Matsagisa News secara live.'
+                }
+            ],
+            madingList: [
+                {
+                    id: 'M1',
+                    createdAt: Date.now() - 7200000,
+                    judul: 'Daily Activity: Pembiasaan Shalat Dhuha & Literasi Pagi',
+                    kategori: 'Daily Activity',
+                    tanggal: 'Hari Ini',
+                    caption: 'Semangat pagi siswa-siswi MTs. Negeri 1 Boalemo mengawali hari dengan ibadah dan membaca bersama di halaman madrasah.',
+                    imageUrl: 'https://placehold.co/800x1000/8b5cf6/ffffff?text=MADING+MATSAGISA%0ADaily+Activity'
+                },
+                {
+                    id: 'M2',
+                    createdAt: Date.now() - 10800000,
+                    judul: 'Open Recruitment Ekstrakurikuler & Jurnalistik Remaja',
+                    kategori: 'Poster Kegiatan',
+                    tanggal: 'Hari Ini',
+                    caption: 'Ayo salurkan bakatmu di bidang desain, fotografi, dan jurnalistik bersama Tim Mading & Matsagisa News!',
+                    imageUrl: 'https://placehold.co/800x1000/ec4899/ffffff?text=OPEN+RECRUITMENT%0AEKSKUL+MATSAGISA'
+                }
+            ],
+            newsList: [
+                {
+                    id: 'N1',
+                    createdAt: Date.now() - 5400000,
+                    judul: 'MTs. Negeri 1 Boalemo Hadirkan Inovasi Humas Digital SAPA MATSAGISA',
+                    kategori: 'Berita Madrasah',
+                    penulis: 'Tim Humas MATSAGISA',
+                    tanggal: 'Hari Ini',
+                    ringkasan: 'Langkah nyata digitalisasi layanan komunikasi siswa, guru, dan orang tua melalui platform modern berbasis web real-time.',
+                    isi: 'MTs. Negeri 1 Boalemo resmi meluncurkan SAPA MATSAGISA sebagai jembatan komunikasi modern bagi seluruh warga madrasah. Melalui aplikasi ini, siswa dapat curhat secara rahasia bahkan menggunakan Voice Note, melaporkan hal urgent secara cepat, memberikan apresiasi bintang kepada guru favorit, serta memantau Mading dan berita harian madrasah secara real-time.',
+                    imageUrl: 'https://placehold.co/1200x630/6366f1/ffffff?text=MATSAGISA+NEWS%0AHumas+Digital+Boalemo'
+                }
+            ]
+        };
+        window.appState = appState;
+
+        // =========================================================================
+        // 3. FIREBASE CLOUD FIRESTORE & BROADCASTCHANNEL LIVE SYNC (GITHUB PAGES READY)
+        // =========================================================================
+        function getPublicCollection(colName) {
+            return firestoreApi.collection(db, `sapa_${colName}`);
+        }
+        function getPublicDoc(colName, docId) {
+            return firestoreApi.doc(db, `sapa_${colName}`, docId);
+        }
+
+        function saveOfflineCache() {
+            try {
+                const payload = {
+                    settings: appState.settings,
+                    teachers: appState.teachers,
+                    curhatList: appState.curhatList,
+                    laporList: appState.laporList,
+                    saranList: appState.saranList,
+                    suratList: appState.suratList,
+                    announcements: appState.announcements,
+                    madingList: appState.madingList,
+                    newsList: appState.newsList
+                };
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(payload));
+            } catch (err) {
+                console.warn('LocalStorage cache full or unavailable:', err);
+            }
+        }
+
+        function loadOfflineCache() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (data.settings) appState.settings = { ...appState.settings, ...data.settings };
+                if (Array.isArray(data.teachers) && data.teachers.length > 0) appState.teachers = data.teachers;
+                if (Array.isArray(data.curhatList)) appState.curhatList = data.curhatList;
+                if (Array.isArray(data.laporList)) appState.laporList = data.laporList;
+                if (Array.isArray(data.saranList)) appState.saranList = data.saranList;
+                if (Array.isArray(data.suratList)) appState.suratList = data.suratList;
+                if (Array.isArray(data.announcements) && data.announcements.length > 0) appState.announcements = data.announcements;
+                if (Array.isArray(data.madingList) && data.madingList.length > 0) appState.madingList = data.madingList;
+                if (Array.isArray(data.newsList) && data.newsList.length > 0) appState.newsList = data.newsList;
+            } catch (err) {
+                console.warn('Failed to load offline cache:', err);
+            }
+        }
+
+        async function initCloudSync() {
+            try {
+                const [
+                    { initializeApp },
+                    firestoreMod
+                ] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                ]);
+                firestoreApi = firestoreMod;
+
+                const app = initializeApp(USER_FIREBASE_CONFIG);
+                db = firestoreApi.getFirestore(app);
+
+                cloudReady = true;
+                updateSyncStatus('Live Cloud Sync', true);
+                attachRealtimeListeners();
+            } catch (err) {
+                console.warn('Cloud sync fallback to Offline Mode:', err);
+                cloudReady = false;
+                updateSyncStatus('Offline Mode', false);
+            }
+        }
+
+        function attachRealtimeListeners() {
+            if (!cloudReady || !db || !firestoreApi) return;
+
+            // Settings (Running Text, App Name, WhatsApp, Sheet Webhook)
+            firestoreApi.onSnapshot(getPublicCollection('settings'), (snap) => {
+                snap.forEach((d) => {
+                    if (d.id === 'main') {
+                        appState.settings = { ...appState.settings, ...d.data() };
+                    }
+                });
+                saveOfflineCache();
+                updateHeaderInfo();
+                safeLiveRefresh('settings');
+            }, (err) => {
+                console.warn('Settings sync error:', err);
+                updateSyncStatus('Offline Mode', false);
+            });
+
+            // Teachers (merge cloud ratings with 33 official teachers)
+            firestoreApi.onSnapshot(getPublicCollection('teachers'), (snap) => {
+                if (!snap.empty) {
+                    const cloudMap = {};
+                    snap.forEach((d) => { cloudMap[d.id] = { id: d.id, ...d.data() }; });
+                    const merged = INITIAL_TEACHERS.map(t => cloudMap[t.id] ? { ...t, ...cloudMap[t.id] } : { ...t });
+                    Object.keys(cloudMap).forEach(k => {
+                        if (!merged.some(m => m.id === k)) merged.push(cloudMap[k]);
+                    });
+                    appState.teachers = merged;
+                    saveOfflineCache();
+                    safeLiveRefresh('teachers');
+                }
+            }, (err) => console.warn('Teachers sync error:', err));
+
+            // Generic list listeners
+            const bindList = (colName, stateKey) => {
+                firestoreApi.onSnapshot(getPublicCollection(colName), (snap) => {
+                    const items = [];
+                    snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+                    items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    if (items.length > 0 || ['curhat', 'lapor', 'saran', 'surat'].includes(colName)) {
+                        appState[stateKey] = items;
+                    }
+                    appState.settings.lastSync = 'Live: ' + getCurrentTimestamp();
+                    saveOfflineCache();
+                    safeLiveRefresh(colName);
+                }, (err) => console.warn(`${colName} sync error:`, err));
+            };
+
+            bindList('curhat', 'curhatList');
+            bindList('lapor', 'laporList');
+            bindList('saran', 'saranList');
+            bindList('surat', 'suratList');
+            bindList('announcements', 'announcements');
+            bindList('mading', 'madingList');
+            bindList('news', 'newsList');
+        }
+
+        async function saveToCloud(colName, docId, data) {
+            appState.settings.lastSync = 'Live: ' + getCurrentTimestamp();
+            saveOfflineCache();
+            if (!cloudReady || !db || !firestoreApi) return;
+            try {
+                await firestoreApi.setDoc(getPublicDoc(colName, docId), data, { merge: true });
+            } catch (err) {
+                console.warn(`Save to cloud (${colName}) failed:`, err);
+            }
+        }
+
+        async function deleteFromCloud(colName, docId) {
+            saveOfflineCache();
+            if (!cloudReady || !db || !firestoreApi) return;
+            try {
+                await firestoreApi.deleteDoc(getPublicDoc(colName, docId));
+            } catch (err) {
+                console.warn(`Delete from cloud (${colName}) failed:`, err);
+            }
+        }
+
+        function broadcastLocalSync(reason = 'update') {
+            if (!liveChannel) return;
+            try {
+                liveChannel.postMessage({
+                    reason,
+                    settings: appState.settings,
+                    teachers: appState.teachers,
+                    curhatList: appState.curhatList,
+                    laporList: appState.laporList,
+                    saranList: appState.saranList,
+                    suratList: appState.suratList,
+                    announcements: appState.announcements,
+                    madingList: appState.madingList,
+                    newsList: appState.newsList
+                });
+            } catch (err) {
+                console.warn('BroadcastChannel error:', err);
+            }
+        }
+
+        if (liveChannel) {
+            liveChannel.onmessage = (event) => {
+                const snap = event.data;
+                if (!snap || typeof snap !== 'object') return;
+                if (snap.settings) appState.settings = { ...appState.settings, ...snap.settings };
+                if (Array.isArray(snap.teachers)) appState.teachers = snap.teachers;
+                if (Array.isArray(snap.curhatList)) appState.curhatList = snap.curhatList;
+                if (Array.isArray(snap.laporList)) appState.laporList = snap.laporList;
+                if (Array.isArray(snap.saranList)) appState.saranList = snap.saranList;
+                if (Array.isArray(snap.suratList)) appState.suratList = snap.suratList;
+                if (Array.isArray(snap.announcements)) appState.announcements = snap.announcements;
+                if (Array.isArray(snap.madingList)) appState.madingList = snap.madingList;
+                if (Array.isArray(snap.newsList)) appState.newsList = snap.newsList;
+                updateHeaderInfo();
+                safeLiveRefresh('channel');
+            };
+        }
+
+        function updateSyncStatus(text, isCloud) {
+            const badge = document.getElementById('live-sync-badge');
+            if (!badge) return;
+            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isCloud ? 'bg-emerald-500' : 'bg-cyan-500'} animate-pulse"></span> ${escapeHTML(text)}`;
+        }
+
+        function safeLiveRefresh() {
+            const modalOpen = !document.getElementById('modal-overlay').classList.contains('hidden');
+            if (modalOpen) return;
+            const activeEl = document.activeElement;
+            if (activeEl && ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName)) return;
+
+            const safeViews = ['home', 'admin', 'rating', 'mading', 'news', 'pengumuman'];
+            if (safeViews.includes(appState.currentView)) {
+                renderCurrentView();
+            } else if (appState.currentView === 'lacak' && appState.lastTrackedCode) {
+                searchTicket(true);
+            }
+        }
+
+        // =========================================================================
+        // 4. UTILITIES (SANITIZE, TIMESTAMP, RATING, IMAGE COMPRESSION, TOAST, MODAL)
+        // =========================================================================
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getCurrentTimestamp() {
+            const now = new Date();
+            return now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) +
+                ', ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function generateTicketCode(prefix) {
+            const num = Math.floor(1000 + Math.random() * 9000);
+            return `${prefix}-${num}`;
+        }
+
+        // Rating guru = 0 sebelum di-vote!
+        function getTeacherAvg(teacher) {
+            if (!teacher.ratings || teacher.ratings.length === 0) return 0;
+            const sum = teacher.ratings.reduce((a, b) => a + Number(b), 0);
+            return Number((sum / teacher.ratings.length).toFixed(1));
+        }
+
+        function getInitials(name) {
+            return name.replace(/(Dra\.|Dr\.|H\.|Hj\.)/gi, '').trim().split(' ').slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+        }
+
+        function compressImageFile(file, maxWidth = 900, quality = 0.74) {
+            return new Promise((resolve, reject) => {
+                if (!file.type.startsWith('image/')) {
+                    reject(new Error('File harus berupa gambar (JPG/PNG/WebP).'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => reject(new Error('Gagal memproses gambar.'));
+                    img.src = ev.target.result;
+                };
+                reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'from-emerald-500 to-teal-500',
+                error: 'from-rose-500 to-red-600',
+                info: 'from-violet-600 to-fuchsia-500'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-sparkles'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto bg-gradient-to-r ${colors[type] || colors.info} text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-bold fade-in`;
+            el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span class="flex-1">${escapeHTML(message)}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(8px)';
+                el.style.transition = 'all 0.25s';
+                setTimeout(() => el.remove(), 260);
+            }, 3400);
+        }
+
+        function openModal(html) {
+            const overlay = document.getElementById('modal-overlay');
+            const box = document.getElementById('modal-box');
+            box.innerHTML = html;
+            overlay.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+        }
+
+        document.getElementById('modal-overlay').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-overlay') closeModal();
+        });
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Berhasil disalin ke clipboard!', 'success');
+            } catch (_) {
+                showToast('Gagal menyalin otomatis.', 'error');
+            }
+            ta.remove();
+        }
+
+        function toggleDarkMode() {
+            appState.darkMode = !appState.darkMode;
+            document.documentElement.classList.toggle('dark', appState.darkMode);
+            try { localStorage.setItem(THEME_STORAGE_KEY, appState.darkMode ? '1' : '0'); } catch (_) {}
+            const icon = document.getElementById('theme-icon');
+            if (icon) icon.className = appState.darkMode ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+        }
+
+        function updateHeaderInfo() {
+            document.getElementById('nav-app-name').textContent = appState.settings.appName;
+            document.getElementById('nav-school-name').textContent = appState.settings.schoolName;
+            document.getElementById('footer-dev-name').textContent = appState.settings.developer;
+            document.getElementById('admin-btn-label').textContent = appState.isAdminLoggedIn ? 'Panel Admin' : 'Admin';
+            const waLink = document.getElementById('footer-wa-link');
+            if (waLink) waLink.href = `https://wa.me/${(appState.settings.whatsapp || '6281244001234').replace(/[^0-9]/g, '')}`;
+
+            const bannerEl = document.getElementById('top-banner');
+            const t1 = document.getElementById('banner-text-1');
+            const t2 = document.getElementById('banner-text-2');
+            const track = document.getElementById('running-text-track');
+            const isEnabled = appState.settings.runningTextEnabled !== false;
+            if (bannerEl) {
+                const themeGrad = RUNNING_TEXT_THEMES[appState.settings.runningTextTheme] || RUNNING_TEXT_THEMES.violet;
+                bannerEl.className = `bg-gradient-to-r ${themeGrad} text-white text-xs sm:text-sm py-2 px-3 font-semibold shadow-sm overflow-hidden transition-all duration-300${isEnabled ? '' : ' hidden'}`;
+            }
+            const textVal = appState.settings.bannerText || 'Selamat datang di SAPA MATSAGISA!';
+            if (t1) t1.textContent = textVal;
+            if (t2) t2.textContent = textVal;
+            if (track) track.style.setProperty('--marquee-duration', `${Number(appState.settings.runningTextSpeed) || 24}s`);
+        }
+
+        function updateActiveNav() {
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                const isActive = btn.dataset.nav === appState.currentView;
+                if (isActive) {
+                    btn.className = 'nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white shadow-sm';
+                } else {
+                    btn.className = 'nav-pill px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all text-slate-600 dark:text-slate-300 hover:bg-violet-100/70 dark:hover:bg-slate-700/70';
+                }
+            });
+        }
+
+        function navigate(view) {
+            appState.currentView = view;
+            updateActiveNav();
+            renderCurrentView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderCurrentView() {
+            const root = document.getElementById('app-root');
+            if (!root) return;
+            switch (appState.currentView) {
+                case 'home': root.innerHTML = renderHomeView(); break;
+                case 'curhat': root.innerHTML = renderCurhatView(); break;
+                case 'lapor': root.innerHTML = renderLaporView(); break;
+                case 'saran': root.innerHTML = renderSaranView(); break;
+                case 'surat': root.innerHTML = renderSuratView(); break;
+                case 'rating': root.innerHTML = renderRatingView(); break;
+                case 'mading': root.innerHTML = renderMadingView(); break;
+                case 'news': root.innerHTML = renderNewsView(); break;
+                case 'pengumuman': root.innerHTML = renderPengumumanView(); break;
+                case 'lacak': root.innerHTML = renderLacakView(); break;
+                case 'admin':
+                    root.innerHTML = appState.isAdminLoggedIn ? renderAdminDashboard() : renderHomeView();
+                    break;
+                default:
+                    root.innerHTML = renderHomeView();
+            }
+        }
+
+        // =========================================================================
+        // 5. VIEW: BERANDA (COLORFUL TEENAGER DESIGN)
+        // =========================================================================
+        function renderHomeView() {
+            const totalVotes = appState.teachers.reduce((acc, t) => acc + (t.ratings?.length || 0), 0);
+            const topTeachers = [...appState.teachers]
+                .sort((a, b) => getTeacherAvg(b) - getTeacherAvg(a) || (b.ratings?.length || 0) - (a.ratings?.length || 0))
+                .slice(0, 3);
+            const latestNews = appState.newsList[0];
+            const latestMading = appState.madingList.slice(0, 2);
+
+            return `
+            <div class="space-y-8 fade-in">
+                <!-- HERO BANNER -->
+                <section class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-violet-600 via-fuchsia-500 to-cyan-500 text-white p-6 sm:p-10 shadow-2xl shadow-fuchsia-500/20">
+                    <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-amber-300/30 blur-3xl"></div>
+                    <div class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-cyan-300/30 blur-3xl"></div>
+                    <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-xs font-extrabold tracking-wide">
+                                <span>✨ Portal Humas Digital Remaja Madrasah</span>
+                            </div>
+                            <h1 class="font-display text-3xl sm:text-5xl font-black leading-tight tracking-tight">
+                                Suaramu Berarti di <span class="text-amber-300">SAPA MATSAGISA!</span>
+                            </h1>
+                            <p class="text-sm sm:text-base text-violet-50 max-w-2xl leading-relaxed">
+                                Jembatan komunikasi seru, aman, dan real-time antara siswa, guru, dan orang tua <strong>MTs. Negeri 1 Boalemo</strong>. Curhat rahasia (teks/VN), lapor cepat, rating guru favorit, hingga Mading & Berita harian!
+                            </p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="navigate('curhat')" class="px-5 py-3 rounded-2xl bg-white text-violet-700 hover:bg-amber-300 hover:text-slate-900 font-extrabold text-xs sm:text-sm shadow-lg transition-all active:scale-95 flex items-center gap-2">
+                                    <i class="fa-solid fa-microphone-lines"></i> Curhat Dong (Teks / VN)
+                                </button>
+                                <button onclick="navigate('lapor')" class="px-5 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs sm:text-sm shadow-lg transition-all active:scale-95 flex items-center gap-2">
+                                    <i class="fa-solid fa-bolt"></i> Lapor Urgent!
+                                </button>
+                                <button onclick="navigate('rating')" class="px-5 py-3 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur text-white font-extrabold text-xs sm:text-sm border border-white/30 transition-all active:scale-95 flex items-center gap-2">
+                                    <i class="fa-solid fa-star text-amber-300"></i> Vote Guru Favorit
+                                </button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                            <div class="p-4 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25">
+                                <p class="text-xs font-bold text-violet-100">Total Guru Resmi</p>
+                                <p class="font-display text-3xl font-black mt-1">${appState.teachers.length}</p>
+                                <p class="text-[11px] text-amber-200 font-semibold mt-0.5">${totalVotes} suara rating</p>
+                            </div>
+                            <div class="p-4 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25">
+                                <p class="text-xs font-bold text-violet-100">Mading Digital</p>
+                                <p class="font-display text-3xl font-black mt-1">${appState.madingList.length}</p>
+                                <p class="text-[11px] text-cyan-200 font-semibold mt-0.5">Flyer aktif</p>
+                            </div>
+                            <div class="p-4 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25">
+                                <p class="text-xs font-bold text-violet-100">Matsagisa News</p>
+                                <p class="font-display text-3xl font-black mt-1">${appState.newsList.length}</p>
+                                <p class="text-[11px] text-pink-200 font-semibold mt-0.5">Berita terbaru</p>
+                            </div>
+                            <div class="p-4 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25">
+                                <p class="text-xs font-bold text-violet-100">Pengumuman</p>
+                                <p class="font-display text-3xl font-black mt-1">${appState.announcements.length}</p>
+                                <p class="text-[11px] text-emerald-200 font-semibold mt-0.5">Info resmi</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GRID LAYANAN UTAMA -->
+                <section>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="font-display text-xl sm:text-2xl font-black text-slate-900 dark:text-white">Menu Layanan Seru</h2>
+                        <span class="text-xs font-bold text-fuchsia-600 dark:text-fuchsia-400">Tap untuk membuka &rarr;</span>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        ${renderFeatureCard('curhat', 'Curhat Dong', 'Rahasia + Voice Note', 'fa-heart-pulse', 'from-violet-500 to-fuchsia-500')}
+                        ${renderFeatureCard('lapor', 'Lapor! Urgent', 'Respon Cepat Madrasah', 'fa-triangle-exclamation', 'from-rose-500 to-orange-500')}
+                        ${renderFeatureCard('saran', 'Kritik & Saran', 'Bangun Madrasah Hebat', 'fa-lightbulb', 'from-amber-400 to-orange-500')}
+                        ${renderFeatureCard('surat', 'Kirim Surat Guru', 'Izin & Konsultasi', 'fa-envelope-open-text', 'from-cyan-500 to-blue-600')}
+                        ${renderFeatureCard('rating', 'Rating Guru', 'Bintang Guru Favorit', 'fa-star', 'from-yellow-400 to-amber-500')}
+                        ${renderFeatureCard('mading', 'Mading Matsagisa', 'Flyer & Daily Activity', 'fa-images', 'from-pink-500 to-rose-500')}
+                        ${renderFeatureCard('news', 'Matsagisa News', 'Berita Harian & Foto', 'fa-newspaper', 'from-indigo-500 to-violet-600')}
+                        ${renderFeatureCard('pengumuman', 'Pengumuman', 'Info Resmi Madrasah', 'fa-bullhorn', 'from-emerald-500 to-teal-500')}
+                    </div>
+                </section>
+
+                <!-- HIGHLIGHT: PENGUMUMAN & BERITA TERBARU -->
+                <section class="grid lg:grid-cols-12 gap-6">
+                    <!-- Pengumuman Terbaru -->
+                    <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-emerald-100 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-black text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-bullhorn"></i></span>
+                                Pengumuman Terbaru
+                            </h3>
+                            <button onclick="navigate('pengumuman')" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline">Semua</button>
+                        </div>
+                        <div class="space-y-3">
+                            ${appState.announcements.slice(0, 3).map(a => `
+                                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/70">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${a.prioritas === 'Penting' ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'}">${escapeHTML(a.prioritas || 'Info')}</span>
+                                        <span class="text-[11px] font-bold text-slate-400">${escapeHTML(a.tanggal)}</span>
+                                    </div>
+                                    <h4 class="font-bold text-sm text-slate-900 dark:text-white">${escapeHTML(a.judul)}</h4>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">${escapeHTML(a.isi)}</p>
+                                </div>
+                            `).join('') || '<p class="text-xs text-slate-400">Belum ada pengumuman.</p>'}
+                        </div>
+                    </div>
+
+                    <!-- Matsagisa News & Mading Preview -->
+                    <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-indigo-100 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-black text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-newspaper"></i></span>
+                                Sorotan Matsagisa News & Mading
+                            </h3>
+                            <button onclick="navigate('news')" class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline">Buka News</button>
+                        </div>
+                        ${latestNews ? `
+                            <div onclick="openNewsDetailModal('${latestNews.id}')" class="cursor-pointer group grid sm:grid-cols-12 gap-4 items-center p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50/70 dark:hover:bg-slate-800 transition-all">
+                                <img src="${escapeHTML(latestNews.imageUrl)}" onerror="this.src='https://placehold.co/800x500/6366f1/ffffff?text=MATSAGISA+NEWS'" alt="${escapeHTML(latestNews.judul)}" class="sm:col-span-5 w-full h-36 object-cover rounded-2xl">
+                                <div class="sm:col-span-7 space-y-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${escapeHTML(latestNews.kategori)}</span>
+                                    <h4 class="font-display font-extrabold text-base text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">${escapeHTML(latestNews.judul)}</h4>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">${escapeHTML(latestNews.ringkasan)}</p>
+                                </div>
+                            </div>
+                        ` : ''}
+                        <div class="grid grid-cols-2 gap-3">
+                            ${latestMading.map(m => `
+                                <div onclick="openMadingLightbox('${m.id}')" class="cursor-pointer flex items-center gap-3 p-2.5 rounded-2xl bg-fuchsia-50/60 dark:bg-slate-800/70 hover:border-fuchsia-400 border border-fuchsia-100 dark:border-slate-700 transition-all">
+                                    <img src="${escapeHTML(m.imageUrl)}" onerror="this.src='https://placehold.co/200x200/ec4899/ffffff?text=MADING'" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                                    <div class="min-w-0">
+                                        <p class="text-[10px] font-extrabold text-fuchsia-600 dark:text-fuchsia-400 uppercase">Mading</p>
+                                        <p class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHTML(m.judul)}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TOP 3 GURU FAVORIT -->
+                <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-amber-100 dark:border-slate-800 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="font-display font-black text-lg text-slate-900 dark:text-white">🏆 Top Guru Favorit Sementara</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Rating dimulai dari 0 dan naik otomatis sesuai vote siswa.</p>
+                        </div>
+                        <button onclick="navigate('rating')" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-white text-xs font-extrabold shadow hover:opacity-95">Beri Bintang Sekarang</button>
+                    </div>
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        ${topTeachers.map((t, idx) => {
+                            const avg = getTeacherAvg(t);
+                            const count = t.ratings?.length || 0;
+                            return `
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700 flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${t.avatarColor} text-white font-display font-black text-sm flex items-center justify-center shrink-0 shadow">
+                                    ${getInitials(t.nama)}
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-[10px] font-extrabold text-amber-600 dark:text-amber-400">#${idx + 1} Favorit</p>
+                                    <p class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate">${escapeHTML(t.nama)}</p>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHTML(t.mapel)}</p>
+                                    <div class="flex items-center gap-1.5 mt-1">
+                                        <span class="text-amber-500 text-xs font-black"><i class="fa-solid fa-star"></i> ${avg}</span>
+                                        <span class="text-[10px] text-slate-400">(${count} suara)</span>
+                                    </div>
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                </section>
+            </div>
+            `;
+        }
+
+        function renderFeatureCard(view, title, desc, icon, grad) {
+            return `
+            <button onclick="navigate('${view}')" class="group text-left p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-800 hover:border-fuchsia-400 dark:hover:border-fuchsia-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} text-white flex items-center justify-center text-lg shadow-md group-hover:scale-110 transition-transform mb-3">
+                    <i class="fa-solid ${icon}"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${title}</h3>
+                <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">${desc}</p>
+            </button>
+            `;
+        }
+
+        // =========================================================================
+        // 6. VIEW: CURHAT DONG (RAHASIA + VOICE NOTE RECORDER)
+        // =========================================================================
+        function renderCurhatView() {
+            return `
+            <div class="max-w-3xl mx-auto space-y-6 fade-in">
+                <div class="rounded-3xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 text-white p-6 sm:p-8 shadow-xl shadow-fuchsia-500/20">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold mb-3">
+                        <i class="fa-solid fa-lock"></i> Privasi 100% Dijaga Admin & Guru BK
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-3xl font-black">Curhat Dong! 💬🎙️</h1>
+                    <p class="text-sm text-fuchsia-50 mt-2">
+                        Punya masalah belajar, pertemanan, atau unek-unek? Ceritakan di sini! Wajib gunakan <strong>Nama Lengkap & Kelas</strong> agar solusi tepat sasaran. Malas mengetik? Pakai fitur <strong>Rekam Voice Note (VN)</strong>!
+                    </p>
+                </div>
+
+                <form onsubmit="submitCurhat(event)" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border-2 border-violet-100 dark:border-slate-800 shadow-sm space-y-5">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">Nama Lengkap Siswa <span class="text-rose-500">*</span></label>
+                            <input type="text" id="curhat-nama" required placeholder="Contoh: Siti Rahmawati" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-fuchsia-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">Kelas <span class="text-rose-500">*</span></label>
+                            <input type="text" id="curhat-kelas" required placeholder="Contoh: VIII-A" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-fuchsia-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1.5">Topik Curhatan</label>
+                        <select id="curhat-topik" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+                            <option value="Pribadi / Emosi">Pribadi / Perasaan</option>
+                            <option value="Pertemanan / Sosial">Pertemanan / Pergaulan</option>
+                            <option value="Belajar / Akademik">Kesulitan Belajar / Nilai</option>
+                            <option value="Keluarga">Masalah Keluarga</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <!-- VOICE NOTE RECORDER BOX -->
+                    <div class="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-violet-50 to-fuchsia-50 dark:from-violet-950/40 dark:to-fuchsia-950/30 border-2 border-dashed border-fuchsia-300 dark:border-fuchsia-700 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <p class="text-xs sm:text-sm font-extrabold text-fuchsia-700 dark:text-fuchsia-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-microphone-lines"></i> Rekam Voice Note (Opsional — untuk yang malas ngetik)
+                                </p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Durasi maksimal 60 detik. Rekaman langsung bisa diputar Admin/Guru BK.</p>
+                            </div>
+                            <span id="vn-timer" class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 text-xs font-black text-fuchsia-600 dark:text-fuchsia-400 border border-fuchsia-200 dark:border-fuchsia-800">00:00</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="btn-record-vn" onclick="toggleVoiceRecording()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-rose-500 hover:opacity-95 text-white text-xs font-extrabold shadow flex items-center gap-2 transition-all">
+                                <i class="fa-solid fa-microphone"></i> Mulai Rekam VN
+                            </button>
+                            <button type="button" id="btn-clear-vn" onclick="clearVoiceRecording()" class="hidden px-3.5 py-2.5 rounded-2xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-extrabold">
+                                <i class="fa-solid fa-trash"></i> Hapus VN
+                            </button>
+                        </div>
+                        <div id="vn-preview-box" class="hidden pt-1">
+                            <audio id="vn-audio-preview" controls class="w-full h-10"></audio>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1.5">Ceritakan Curhatanmu (Bisa dikosongkan jika sudah rekam VN)</label>
+                        <textarea id="curhat-isi" rows="4" placeholder="Tulis ceritamu di sini dengan tenang..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:ring-2 focus:ring-fuchsia-500 outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 hover:opacity-95 text-white font-extrabold text-sm shadow-lg shadow-fuchsia-500/25 transition-all active:scale-95">
+                        Kirim Curhatan Secara Rahasia 🔒
+                    </button>
+                </form>
+            </div>
+            `;
+        }
+
+        async function toggleVoiceRecording() {
+            const btn = document.getElementById('btn-record-vn');
+            const timerEl = document.getElementById('vn-timer');
+
+            if (isRecording && mediaRecorder) {
+                mediaRecorder.stop();
+                isRecording = false;
+                clearInterval(recordTimerInterval);
+                if (btn) {
+                    btn.innerHTML = '<i class="fa-solid fa-microphone"></i> Rekam Ulang VN';
+                    btn.classList.remove('rec-pulse');
+                }
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('Browser tidak mendukung perekaman suara.', 'error');
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+                mediaRecorder.onstop = () => {
+                    stream.getTracks().forEach(t => t.stop());
+                    const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        recordedAudioBase64 = reader.result;
+                        const prevBox = document.getElementById('vn-preview-box');
+                        const audioEl = document.getElementById('vn-audio-preview');
+                        const clearBtn = document.getElementById('btn-clear-vn');
+                        if (audioEl) audioEl.src = recordedAudioBase64;
+                        if (prevBox) prevBox.classList.remove('hidden');
+                        if (clearBtn) clearBtn.classList.remove('hidden');
+                        showToast('Voice Note berhasil direkam!', 'success');
+                    };
+                    reader.readAsDataURL(blob);
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                recordedAudioDuration = 0;
+                if (btn) {
+                    btn.innerHTML = '<i class="fa-solid fa-stop"></i> Hentikan Rekaman';
+                    btn.classList.add('rec-pulse');
+                }
+                recordTimerInterval = setInterval(() => {
+                    recordedAudioDuration++;
+                    const sec = String(recordedAudioDuration).padStart(2, '0');
+                    if (timerEl) timerEl.textContent = `00:${sec}`;
+                    if (recordedAudioDuration >= 60 && isRecording) toggleVoiceRecording();
+                }, 1000);
+            } catch (err) {
+                showToast('Izin mikrofon ditolak atau tidak tersedia.', 'error');
+            }
+        }
+
+        function clearVoiceRecording() {
+            recordedAudioBase64 = '';
+            recordedAudioDuration = 0;
+            const prevBox = document.getElementById('vn-preview-box');
+            const audioEl = document.getElementById('vn-audio-preview');
+            const clearBtn = document.getElementById('btn-clear-vn');
+            const timerEl = document.getElementById('vn-timer');
+            if (audioEl) audioEl.src = '';
+            if (prevBox) prevBox.classList.add('hidden');
+            if (clearBtn) clearBtn.classList.add('hidden');
+            if (timerEl) timerEl.textContent = '00:00';
+        }
+
+        async function submitCurhat(e) {
+            e.preventDefault();
+            const nama = document.getElementById('curhat-nama').value.trim();
+            const kelas = document.getElementById('curhat-kelas').value.trim();
+            const topik = document.getElementById('curhat-topik').value;
+            const isi = document.getElementById('curhat-isi').value.trim();
+
+            if (!isi && !recordedAudioBase64) {
+                showToast('Tulis curhatan atau rekam Voice Note terlebih dahulu.', 'error');
+                return;
+            }
+
+            const id = generateTicketCode('CRH');
+            const newItem = {
+                id,
+                createdAt: Date.now(),
+                tanggal: getCurrentTimestamp(),
+                nama,
+                kelas,
+                topik,
+                isi: isi || '(Curhat dikirim melalui Voice Note)',
+                voiceNote: recordedAudioBase64 || '',
+                voiceDuration: recordedAudioDuration || 0,
+                status: 'Menunggu Solusi',
+                balasan: ''
+            };
+
+            appState.curhatList.unshift(newItem);
+            await saveToCloud('curhat', id, newItem);
+            broadcastLocalSync('curhat');
+            triggerAutoSheetPush('curhat', { ...newItem, voiceNote: newItem.voiceNote ? '[Ada Voice Note]' : '' });
+
+            e.target.reset();
+            clearVoiceRecording();
+            showTicketSuccessModal(id, 'Curhatan Rahasia Terkirim!', 'Simpan kode tiket ini untuk membaca solusi pribadi dari Admin / Guru BK di menu Lacak Tiket.');
+        }
+
+        // =========================================================================
+        // 7. VIEW: LAPOR! (URGENT), KRITIK & SARAN, KIRIM SURAT KE GURU
+        // =========================================================================
+        function renderLaporView() {
+            return `
+            <div class="max-w-3xl mx-auto space-y-6 fade-in">
+                <div class="rounded-3xl bg-gradient-to-r from-rose-600 via-red-500 to-orange-500 text-white p-6 sm:p-8 shadow-xl shadow-rose-500/20">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold mb-3">
+                        <i class="fa-solid fa-bolt"></i> Prioritas Tinggi — Langsung Diteruskan ke Pihak Berwenang
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-3xl font-black">Lapor! Urgent 🚨</h1>
+                    <p class="text-sm text-rose-50 mt-2">
+                        Laporkan kejadian mendesak seperti perundungan (bullying), kerusakan fasilitas berbahaya, atau kondisi darurat di lingkungan MTs. Negeri 1 Boalemo.
+                    </p>
+                </div>
+
+                <form onsubmit="submitLapor(event)" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border-2 border-rose-100 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">Nama Pelapor <span class="text-rose-500">*</span></label>
+                            <input type="text" id="lapor-nama" required placeholder="Nama lengkap pelapor" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">Status / Kelas <span class="text-rose-500">*</span></label>
+                            <input type="text" id="lapor-peran" required placeholder="Contoh: Siswa IX-B / Orang Tua" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">Kategori Laporan</label>
+                            <select id="lapor-kategori" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+                                <option value="Bullying / Perundungan">Bullying / Perundungan</option>
+                                <option value="Keamanan & Ketertiban">Keamanan & Ketertiban</option>
+                                <option value="Fasilitas Berbahaya">Fasilitas Rusak / Berbahaya</option>
+                                <option value="Kesehatan / Darurat">Kesehatan / Darurat</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">Lokasi Kejadian <span class="text-rose-500">*</span></label>
+                            <input type="text" id="lapor-lokasi" required placeholder="Contoh: Kantin / Depan Kelas VIII-C" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1.5">Kronologi Singkat <span class="text-rose-500">*</span></label>
+                        <textarea id="lapor-isi" rows="4" required placeholder="Jelaskan apa yang terjadi agar tim madrasah bisa segera bertindak..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 to-orange-500 text-white font-extrabold text-sm shadow-lg shadow-rose-500/25">
+                        Kirim Laporan Urgent Sekarang 🚨
+                    </button>
+                </form>
+            </div>
+            `;
+        }
+
+        async function submitLapor(e) {
+            e.preventDefault();
+            const id = generateTicketCode('LPR');
+            const newItem = {
+                id,
+                createdAt: Date.now(),
+                tanggal: getCurrentTimestamp(),
+                nama: document.getElementById('lapor-nama').value.trim(),
+                peran: document.getElementById('lapor-peran').value.trim(),
+                kategori: document.getElementById('lapor-kategori').value,
+                lokasi: document.getElementById('lapor-lokasi').value.trim(),
+                isi: document.getElementById('lapor-isi').value.trim(),
+                status: 'Prioritas Urgent',
+                balasan: ''
+            };
+            appState.laporList.unshift(newItem);
+            await saveToCloud('lapor', id, newItem);
+            broadcastLocalSync('lapor');
+            triggerAutoSheetPush('lapor', newItem);
+            e.target.reset();
+            showTicketSuccessModal(id, 'Laporan Urgent Diterima!', 'Laporan telah masuk ke dashboard prioritas pihak madrasah. Pantau penanganannya dengan kode tiket ini.');
+        }
+
+        function renderSaranView() {
+            return `
+            <div class="max-w-3xl mx-auto space-y-6 fade-in">
+                <div class="rounded-3xl bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 text-white p-6 sm:p-8 shadow-xl shadow-amber-500/20">
+                    <h1 class="font-display text-2xl sm:text-3xl font-black">Kritik & Saran 💡</h1>
+                    <p class="text-sm text-amber-50 mt-2">
+                        Punya ide keren atau masukan membangun untuk kemajuan MTs. Negeri 1 Boalemo? Sampaikan di sini!
+                    </p>
+                </div>
+
+                <form onsubmit="submitSaran(event)" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border-2 border-amber-100 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">Nama Pengirim <span class="text-rose-500">*</span></label>
+                            <input type="text" id="saran-nama" required placeholder="Nama Anda" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1.5">Sebagai</label>
+                            <select id="saran-peran" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+                                <option value="Siswa">Siswa</option>
+                                <option value="Orang Tua / Wali">Orang Tua / Wali</option>
+                                <option value="Alumni">Alumni</option>
+                                <option value="Masyarakat">Masyarakat Umum</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1.5">Bidang Masukan</label>
+                        <select id="saran-bidang" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+                            <option value="Pembelajaran & Kurikulum">Pembelajaran & Kurikulum</option>
+                            <option value="Sarana & Prasarana">Sarana & Prasarana</option>
+                            <option value="Ekstrakurikuler & OSIM">Ekstrakurikuler & OSIM</option>
+                            <option value="Pelayanan Humas & TU">Pelayanan Humas & TU</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1.5">Isi Kritik / Saran <span class="text-rose-500">*</span></label>
+                        <textarea id="saran-isi" rows="4" required placeholder="Tuliskan masukan positif Anda..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold text-sm shadow-lg shadow-amber-500/25">
+                        Kirim Kritik & Saran 💡
+                    </button>
+                </form>
+            </div>
+            `;
+        }
+
+        async function submitSaran(e) {
+            e.preventDefault();
+            const id = generateTicketCode('SRN');
+            const newItem = {
+                id,
+                createdAt: Date.now(),
+                tanggal: getCurrentTimestamp(),
+                nama: document.getElementById('saran-nama').value.trim(),
+                peran: document.getElementById('saran-peran').value,
+                bidang: document.getElementById('saran-bidang').value,
+                isi: document.getElementById('saran-isi').value.trim(),
+                status: 'Diterima',
+                balasan: ''
+            };
+            appState.saranList.unshift(newItem);
+            await saveToCloud('saran', id, newItem);
+            broadcastLocalSync('saran');
+            triggerAutoSheetPush('saran', newItem);
+            e.target.reset();
+            showTicketSuccessModal(id, 'Terima Kasih atas Masukannya!', 'Kritik & saran Anda telah tercatat dan akan ditinjau oleh Humas MTs. Negeri 1 Boalemo.');
+        }
+
+        function renderSuratView() {
+            return `
+            <div class="max-w-5xl mx-auto space-y-6 fade-in">
+                <div class="rounded-3xl bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 text-white p-6 sm:p-8 shadow-xl shadow-cyan-500/20">
+                    <h1 class="font-display text-2xl sm:text-3xl font-black">Kirim Surat Digital ke Guru ✉️</h1>
+                    <p class="text-sm text-cyan-50 mt-2">
+                        Kirim surat izin sakit, keperluan keluarga, atau permohonan konsultasi langsung ke salah satu dari 33 guru MTs. Negeri 1 Boalemo.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <form onsubmit="submitSurat(event)" class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-cyan-100 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold mb-1">Nama Pengirim (Siswa / Ortu) <span class="text-rose-500">*</span></label>
+                                <input type="text" id="surat-pengirim" oninput="updateSuratPreview()" required placeholder="Contoh: Ahmad Fauzan (VIII-A)" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold mb-1">Jenis Surat</label>
+                                <select id="surat-jenis" onchange="updateSuratPreview()" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+                                    <option value="Surat Izin Sakit">Surat Izin Sakit</option>
+                                    <option value="Surat Izin Keperluan Keluarga">Surat Izin Keperluan Keluarga</option>
+                                    <option value="Permohonan Konsultasi / Bimbingan">Permohonan Konsultasi</option>
+                                    <option value="Ucapan Terima Kasih">Ucapan Terima Kasih</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1">Guru Tujuan <span class="text-rose-500">*</span></label>
+                            <select id="surat-guru" onchange="updateSuratPreview()" required class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+                                ${appState.teachers.map(t => `<option value="${escapeHTML(t.nama)}">${escapeHTML(t.nama)} — ${escapeHTML(t.mapel)}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1">Isi Surat <span class="text-rose-500">*</span></label>
+                            <textarea id="surat-isi" oninput="updateSuratPreview()" rows="4" required placeholder="Assalamu'alaikum Wr. Wb. Dengan hormat, saya menyampaikan bahwa..." class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-extrabold text-sm shadow-lg shadow-cyan-500/25">
+                            Kirim Surat ke Guru ✉️
+                        </button>
+                    </form>
+
+                    <!-- Pratinjau Surat Otomatis -->
+                    <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-dashed border-cyan-300 dark:border-slate-700 space-y-3 h-fit">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Pratinjau Surat Digital</p>
+                        <div class="border-b border-slate-200 dark:border-slate-700 pb-2 text-center">
+                            <p class="font-display font-black text-sm">MTs. NEGERI 1 BOALEMO</p>
+                            <p id="prev-surat-jenis" class="text-xs font-bold text-slate-500">Surat Izin Sakit</p>
+                        </div>
+                        <div class="text-xs space-y-2 text-slate-700 dark:text-slate-300 leading-relaxed">
+                            <p><strong>Kepada Yth:</strong> <span id="prev-surat-guru">${escapeHTML(appState.teachers[0]?.nama || '')}</span></p>
+                            <p id="prev-surat-isi" class="italic text-slate-500 dark:text-slate-400 whitespace-pre-line">Isi surat akan tampil secara otomatis di sini...</p>
+                            <div class="pt-4 text-right">
+                                <p class="text-[11px] text-slate-400">Hormat saya,</p>
+                                <p id="prev-surat-pengirim" class="font-extrabold text-slate-900 dark:text-white mt-1">Nama Pengirim</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function updateSuratPreview() {
+            const pengirim = document.getElementById('surat-pengirim')?.value || 'Nama Pengirim';
+            const jenis = document.getElementById('surat-jenis')?.value || 'Surat Digital';
+            const guru = document.getElementById('surat-guru')?.value || '';
+            const isi = document.getElementById('surat-isi')?.value || 'Isi surat akan tampil secara otomatis di sini...';
+            const pJenis = document.getElementById('prev-surat-jenis');
+            const pGuru = document.getElementById('prev-surat-guru');
+            const pIsi = document.getElementById('prev-surat-isi');
+            const pPeng = document.getElementById('prev-surat-pengirim');
+            if (pJenis) pJenis.textContent = jenis;
+            if (pGuru) pGuru.textContent = guru;
+            if (pIsi) pIsi.textContent = isi;
+            if (pPeng) pPeng.textContent = pengirim;
+        }
+
+        async function submitSurat(e) {
+            e.preventDefault();
+            const id = generateTicketCode('SRT');
+            const newItem = {
+                id,
+                createdAt: Date.now(),
+                tanggal: getCurrentTimestamp(),
+                pengirim: document.getElementById('surat-pengirim').value.trim(),
+                jenis: document.getElementById('surat-jenis').value,
+                guruTujuan: document.getElementById('surat-guru').value,
+                isi: document.getElementById('surat-isi').value.trim(),
+                status: 'Terkirim ke Guru',
+                balasan: ''
+            };
+            appState.suratList.unshift(newItem);
+            await saveToCloud('surat', id, newItem);
+            broadcastLocalSync('surat');
+            triggerAutoSheetPush('surat', newItem);
+            e.target.reset();
+            showTicketSuccessModal(id, 'Surat Digital Terkirim!', `Surat Anda telah diteruskan kepada ${newItem.guruTujuan}.`);
+        }
+
+        // =========================================================================
+        // 8. VIEW: RATING GURU FAVORIT (NILAI AWAL 0, NAIK SESUAI VOTE)
+        // =========================================================================
+        function renderRatingView() {
+            const mapelList = ['Semua', ...new Set(appState.teachers.map(t => t.mapel))];
+            const q = appState.teacherSearch.toLowerCase();
+            const filtered = appState.teachers.filter(t => {
+                const matchText = t.nama.toLowerCase().includes(q) || t.mapel.toLowerCase().includes(q);
+                const matchMapel = appState.teacherMapelFilter === 'Semua' || t.mapel === appState.teacherMapelFilter;
+                return matchText && matchMapel;
+            }).sort((a, b) => getTeacherAvg(b) - getTeacherAvg(a) || (b.ratings?.length || 0) - (a.ratings?.length || 0));
+
+            return `
+            <div class="space-y-6 fade-in">
+                <div class="rounded-3xl bg-gradient-to-r from-amber-400 via-orange-500 to-fuchsia-500 text-white p-6 sm:p-8 shadow-xl shadow-amber-500/20">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/25 text-xs font-extrabold mb-3">
+                        <i class="fa-solid fa-star"></i> Apresiasi 33 Guru Resmi MTs. Negeri 1 Boalemo
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-3xl font-black">Rating Guru Favorit ⭐</h1>
+                    <p class="text-sm text-amber-50 mt-2">
+                        Berikan bintang (1–5) dan pesan apresiasi positif untuk guru favoritmu! Semua rating dimulai dari <strong>0</strong> dan bertambah secara live sesuai suara yang masuk.
+                    </p>
+                </div>
+
+                <!-- Search & Filter -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input id="teacher-search-input" type="text" value="${escapeHTML(appState.teacherSearch)}" oninput="setTeacherSearch(this.value)" placeholder="Cari nama guru atau mata pelajaran..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:ring-2 focus:ring-amber-400">
+                    </div>
+                    <select onchange="setTeacherMapelFilter(this.value)" class="px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold">
+                        ${mapelList.map(m => `<option value="${escapeHTML(m)}" ${appState.teacherMapelFilter === m ? 'selected' : ''}>${escapeHTML(m)}</option>`).join('')}
+                    </select>
+                </div>
+
+                <!-- Teacher Cards Grid -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${filtered.map(t => {
+                        const avg = getTeacherAvg(t);
+                        const count = t.ratings?.length || 0;
+                        const lastRev = t.reviews && t.reviews.length > 0 ? t.reviews[0] : null;
+                        return `
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border-2 border-slate-100 dark:border-slate-800 hover:border-amber-400 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between gap-4">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-gradient-to-br ${t.avatarColor} text-white font-display font-black text-base flex items-center justify-center shrink-0 shadow">
+                                    ${getInitials(t.nama)}
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">${escapeHTML(t.nama)}</h3>
+                                    <p class="text-xs font-semibold text-fuchsia-600 dark:text-fuchsia-400 mt-0.5">${escapeHTML(t.mapel)}</p>
+                                    <div class="flex items-center gap-2 mt-2">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-xs font-black">
+                                            <i class="fa-solid fa-star text-amber-500"></i> ${avg}
+                                        </span>
+                                        <span class="text-[11px] font-bold text-slate-400">${count} suara</span>
+                                    </div>
+                                </div>
+                            </div>
+                            ${lastRev ? `
+                                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 text-xs text-slate-600 dark:text-slate-300 italic">
+                                    "${escapeHTML(lastRev.pesan)}" — <span class="font-bold not-italic">${escapeHTML(lastRev.siswa)}</span>
+                                </div>
+                            ` : `
+                                <div class="p-3 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 text-[11px] text-slate-400 text-center">
+                                    Belum ada vote. Jadilah yang pertama memberi bintang!
+                                </div>
+                            `}
+                            <button onclick="openRateTeacherModal('${t.id}')" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:opacity-95 text-white text-xs font-extrabold shadow transition-all active:scale-95">
+                                ⭐ Beri Rating & Apresiasi
+                            </button>
+                        </div>`;
+                    }).join('') || '<div class="col-span-full text-center py-12 text-slate-400 text-sm">Guru tidak ditemukan.</div>'}
+                </div>
+            </div>
+            `;
+        }
+
+        function setTeacherSearch(val) {
+            appState.teacherSearch = val;
+            renderCurrentView();
+            const inp = document.getElementById('teacher-search-input');
+            if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); }
+        }
+
+        function setTeacherMapelFilter(val) {
+            appState.teacherMapelFilter = val;
+            renderCurrentView();
+        }
+
+        let selectedStarValue = 5;
+        function openRateTeacherModal(teacherId) {
+            const t = appState.teachers.find(x => x.id === teacherId);
+            if (!t) return;
+            selectedStarValue = 5;
+            openModal(`
+                <div class="p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-black text-lg text-slate-900 dark:text-white">Beri Bintang Guru ⭐</h3>
+                        <button onclick="closeModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                        <p class="font-extrabold text-sm text-slate-900 dark:text-white">${escapeHTML(t.nama)}</p>
+                        <p class="text-xs text-amber-700 dark:text-amber-300 font-semibold">${escapeHTML(t.mapel)}</p>
+                    </div>
+                    <form onsubmit="submitTeacherRating(event, '${t.id}')" class="space-y-4">
+                        <div class="text-center">
+                            <p class="text-xs font-bold text-slate-500 mb-2">Pilih Jumlah Bintang</p>
+                            <div id="star-picker" class="flex items-center justify-center gap-2 text-3xl">
+                                ${[1,2,3,4,5].map(n => `
+                                    <button type="button" onclick="selectStar(${n})" data-star="${n}" class="star-btn text-amber-400 hover:scale-125 transition-transform">
+                                        <i class="fa-solid fa-star"></i>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1">Nama Siswa / Kelas <span class="text-rose-500">*</span></label>
+                            <input type="text" id="rate-siswa" required placeholder="Contoh: Raka - VIII-B" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold mb-1">Pesan Apresiasi Singkat</label>
+                            <textarea id="rate-pesan" rows="2" placeholder="Contoh: Cara mengajarnya seru dan mudah dipahami!" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-white font-extrabold text-sm shadow">
+                            Kirim Vote Bintang ⭐
+                        </button>
+                    </form>
+                </div>
+            `);
+        }
+
+        function selectStar(val) {
+            selectedStarValue = val;
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                const n = Number(btn.dataset.star);
+                btn.className = `star-btn hover:scale-125 transition-transform ${n <= val ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600'}`;
+            });
+        }
+
+        async function submitTeacherRating(e, teacherId) {
+            e.preventDefault();
+            const t = appState.teachers.find(x => x.id === teacherId);
+            if (!t) return;
+            const siswa = document.getElementById('rate-siswa').value.trim();
+            const pesan = document.getElementById('rate-pesan').value.trim() || 'Guru favorit yang sangat inspiratif!';
+
+            if (!Array.isArray(t.ratings)) t.ratings = [];
+            if (!Array.isArray(t.reviews)) t.reviews = [];
+            t.ratings.push(selectedStarValue);
+            t.reviews.unshift({ siswa, bintang: selectedStarValue, pesan, tanggal: getCurrentTimestamp() });
+
+            await saveToCloud('teachers', t.id, t);
+            broadcastLocalSync('teachers');
+            triggerAutoSheetPush('rating', { guru: t.nama, mapel: t.mapel, bintang: selectedStarValue, siswa, pesan, tanggal: getCurrentTimestamp() });
+            closeModal();
+            showToast(`Terima kasih! ${selectedStarValue} bintang untuk ${t.nama} tersimpan live.`, 'success');
+            renderCurrentView();
+        }
+
+        // =========================================================================
+        // 9. VIEW: MADING MATSAGISA, MATSAGISA NEWS, PENGUMUMAN & LACAK TIKET
+        // =========================================================================
+        function renderMadingView() {
+            const categories = ['Semua', ...new Set(appState.madingList.map(m => m.kategori).filter(Boolean))];
+            const filtered = appState.madingFilter === 'Semua'
+                ? appState.madingList
+                : appState.madingList.filter(m => m.kategori === appState.madingFilter);
+
+            return `
+            <div class="space-y-6 fade-in">
+                <div class="rounded-3xl bg-gradient-to-r from-fuchsia-600 via-pink-500 to-amber-500 text-white p-6 sm:p-8 shadow-xl shadow-fuchsia-500/20">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/25 text-xs font-extrabold mb-3">
+                        Galeri Flyer Digital & Daily Activity • Live Update
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-3xl font-black">Mading Matsagisa 🎨</h1>
+                    <p class="text-sm text-pink-50 mt-2">
+                        Lihat poster kegiatan, flyer berita digital, dan dokumentasi aktivitas harian MTs. Negeri 1 Boalemo. Tap flyer untuk memperbesar!
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    ${categories.map(cat => `
+                        <button onclick="setMadingFilter('${escapeHTML(cat)}')" class="px-4 py-2 rounded-2xl text-xs font-extrabold transition-all ${appState.madingFilter === cat ? 'bg-gradient-to-r from-fuchsia-600 to-pink-500 text-white shadow' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-fuchsia-400'}">
+                            ${escapeHTML(cat)}
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${filtered.map(m => `
+                        <div onclick="openMadingLightbox('${m.id}')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border-2 border-fuchsia-100 dark:border-slate-800 hover:border-fuchsia-400 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col">
+                            <div class="relative aspect-[4/5] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <img src="${escapeHTML(m.imageUrl)}" onerror="this.src='https://placehold.co/800x1000/ec4899/ffffff?text=MADING+MATSAGISA'" alt="${escapeHTML(m.judul)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-extrabold bg-white/90 dark:bg-slate-900/90 text-fuchsia-700 dark:text-fuchsia-300 shadow">${escapeHTML(m.kategori)}</span>
+                            </div>
+                            <div class="p-5 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <p class="text-[11px] font-bold text-slate-400 mb-1">${escapeHTML(m.tanggal)}</p>
+                                    <h3 class="font-display font-extrabold text-base text-slate-900 dark:text-white group-hover:text-fuchsia-600">${escapeHTML(m.judul)}</h3>
+                                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1.5 line-clamp-3">${escapeHTML(m.caption)}</p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-extrabold text-fuchsia-600 dark:text-fuchsia-400">
+                                    Lihat Flyer Penuh &rarr;
+                                </div>
+                            </div>
+                        </div>
+                    `).join('') || '<div class="col-span-full text-center py-14 text-slate-400 text-sm">Belum ada flyer di kategori ini.</div>'}
+                </div>
+            </div>
+            `;
+        }
+
+        function setMadingFilter(cat) {
+            appState.madingFilter = cat;
+            renderCurrentView();
+        }
+
+        function openMadingLightbox(id) {
+            const m = appState.madingList.find(x => x.id === id);
+            if (!m) return;
+            openModal(`
+                <div class="relative">
+                    <button onclick="closeModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-900/75 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                    <img src="${escapeHTML(m.imageUrl)}" onerror="this.src='https://placehold.co/800x1000/ec4899/ffffff?text=MADING'" class="w-full max-h-[65vh] object-contain bg-slate-950">
+                    <div class="p-5 space-y-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-fuchsia-100 dark:bg-fuchsia-950 text-fuchsia-700 dark:text-fuchsia-300">${escapeHTML(m.kategori)}</span>
+                            <span class="text-xs text-slate-400">${escapeHTML(m.tanggal)}</span>
+                        </div>
+                        <h3 class="font-display font-black text-lg text-slate-900 dark:text-white">${escapeHTML(m.judul)}</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHTML(m.caption)}</p>
+                    </div>
+                </div>
+            `);
+        }
+
+        function renderNewsView() {
+            const categories = ['Semua', ...new Set(appState.newsList.map(n => n.kategori).filter(Boolean))];
+            const filtered = appState.newsFilter === 'Semua'
+                ? appState.newsList
+                : appState.newsList.filter(n => n.kategori === appState.newsFilter);
+            const featured = filtered[0];
+            const others = filtered.slice(1);
+
+            return `
+            <div class="space-y-6 fade-in">
+                <div class="rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 text-white p-6 sm:p-8 shadow-xl shadow-indigo-500/20">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold mb-3">
+                        Portal Berita Harian MTs. Negeri 1 Boalemo • Live Online
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-3xl font-black">Matsagisa News 📰</h1>
+                    <p class="text-sm text-indigo-50 mt-2">
+                        Ikuti berita harian, liputan prestasi siswa, dan dokumentasi foto terbaru langsung dari Tim Humas.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    ${categories.map(cat => `
+                        <button onclick="setNewsFilter('${escapeHTML(cat)}')" class="px-4 py-2 rounded-2xl text-xs font-extrabold transition-all ${appState.newsFilter === cat ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                            ${escapeHTML(cat)}
+                        </button>
+                    `).join('')}
+                </div>
+
+                ${featured ? `
+                    <div onclick="openNewsDetailModal('${featured.id}')" class="cursor-pointer group grid lg:grid-cols-12 gap-6 bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border-2 border-indigo-100 dark:border-slate-800 hover:border-indigo-400 shadow-sm hover:shadow-xl transition-all">
+                        <div class="lg:col-span-6 h-64 lg:h-auto overflow-hidden">
+                            <img src="${escapeHTML(featured.imageUrl)}" onerror="this.src='https://placehold.co/1200x630/6366f1/ffffff?text=MATSAGISA+NEWS'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="lg:col-span-6 p-6 flex flex-col justify-center space-y-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${escapeHTML(featured.kategori)}</span>
+                                <span class="text-xs text-slate-400">${escapeHTML(featured.tanggal)}</span>
+                            </div>
+                            <h2 class="font-display text-xl sm:text-2xl font-black text-slate-900 dark:text-white group-hover:text-indigo-600">${escapeHTML(featured.judul)}</h2>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHTML(featured.ringkasan)}</p>
+                            <p class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 pt-2">Baca Berita Selengkapnya &rarr;</p>
+                        </div>
+                    </div>
+                ` : '<div class="text-center py-12 text-slate-400 text-sm">Belum ada berita di kategori ini.</div>'}
+
+                ${others.length > 0 ? `
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        ${others.map(n => `
+                            <div onclick="openNewsDetailModal('${n.id}')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 hover:border-indigo-400 shadow-sm hover:shadow-lg transition-all">
+                                <img src="${escapeHTML(n.imageUrl)}" onerror="this.src='https://placehold.co/800x500/6366f1/ffffff?text=NEWS'" class="w-full h-44 object-cover group-hover:scale-105 transition-transform">
+                                <div class="p-4 space-y-1.5">
+                                    <span class="text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400">${escapeHTML(n.kategori)} • ${escapeHTML(n.tanggal)}</span>
+                                    <h3 class="font-display font-extrabold text-base text-slate-900 dark:text-white group-hover:text-indigo-600">${escapeHTML(n.judul)}</h3>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">${escapeHTML(n.ringkasan)}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+            </div>
+            `;
+        }
+
+        function setNewsFilter(cat) {
+            appState.newsFilter = cat;
+            renderCurrentView();
+        }
+
+        function openNewsDetailModal(id) {
+            const n = appState.newsList.find(x => x.id === id);
+            if (!n) return;
+            openModal(`
+                <div class="max-h-[85vh] overflow-y-auto">
+                    <div class="relative">
+                        <button onclick="closeModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-900/75 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                        <img src="${escapeHTML(n.imageUrl)}" onerror="this.src='https://placehold.co/1200x630/6366f1/ffffff?text=MATSAGISA+NEWS'" class="w-full h-56 object-cover">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <span class="px-2.5 py-0.5 rounded-full font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${escapeHTML(n.kategori)}</span>
+                            <span class="text-slate-400">${escapeHTML(n.tanggal)} • Oleh ${escapeHTML(n.penulis || 'Tim Humas')}</span>
+                        </div>
+                        <h3 class="font-display font-black text-xl text-slate-900 dark:text-white">${escapeHTML(n.judul)}</h3>
+                        <p class="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed">${escapeHTML(n.isi)}</p>
+                    </div>
+                </div>
+            `);
+        }
+
+        function renderPengumumanView() {
+            return `
+            <div class="max-w-4xl mx-auto space-y-6 fade-in">
+                <div class="rounded-3xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-white p-6 sm:p-8 shadow-xl shadow-emerald-500/20">
+                    <h1 class="font-display text-2xl sm:text-3xl font-black">Pengumuman Madrasah 📢</h1>
+                    <p class="text-sm text-emerald-50 mt-2">
+                        Informasi resmi, jadwal kegiatan, dan pengumuman penting MTs. Negeri 1 Boalemo secara live.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    ${appState.announcements.map(a => `
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 ${a.prioritas === 'Penting' ? 'border-rose-200 dark:border-rose-900/60' : 'border-emerald-100 dark:border-slate-800'} shadow-sm space-y-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-extrabold ${a.prioritas === 'Penting' ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'}">${escapeHTML(a.prioritas || 'Info')}</span>
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHTML(a.kategori)}</span>
+                                <span class="text-xs text-slate-400 ml-auto">${escapeHTML(a.tanggal)}</span>
+                            </div>
+                            <h3 class="font-display font-black text-lg text-slate-900 dark:text-white">${escapeHTML(a.judul)}</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed">${escapeHTML(a.isi)}</p>
+                        </div>
+                    `).join('') || '<div class="text-center py-12 text-slate-400 text-sm">Belum ada pengumuman resmi.</div>'}
+                </div>
+            </div>
+            `;
+        }
+
+        function renderLacakView() {
+            return `
+            <div class="max-w-2xl mx-auto space-y-6 fade-in">
+                <div class="rounded-3xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 text-white p-6 sm:p-8 shadow-xl">
+                    <h1 class="font-display text-2xl sm:text-3xl font-black">Lacak Tiket & Solusi 🔍</h1>
+                    <p class="text-sm text-indigo-50 mt-2">
+                        Masukkan Kode Tiket Anda (misalnya <strong>CRH-1234</strong>, <strong>LPR-5678</strong>, <strong>SRN-9012</strong>, atau <strong>SRT-3456</strong>) untuk melihat status dan balasan dari Admin/Guru BK.
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                    <div class="flex gap-2">
+                        <input type="text" id="lacak-input" value="${escapeHTML(appState.lastTrackedCode)}" placeholder="Masukkan kode tiket..." class="flex-1 px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-extrabold uppercase">
+                        <button onclick="searchTicket(false)" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white font-extrabold text-sm shadow">Cari</button>
+                    </div>
+                    <div id="lacak-result"></div>
+                </div>
+            </div>
+            `;
+        }
+
+        function searchTicket(silent = false) {
+            const inp = document.getElementById('lacak-input');
+            const resBox = document.getElementById('lacak-result');
+            if (!resBox) return;
+            const code = (inp ? inp.value : appState.lastTrackedCode).trim().toUpperCase();
+            if (!code) {
+                if (!silent) showToast('Masukkan kode tiket terlebih dahulu.', 'error');
+                return;
+            }
+            appState.lastTrackedCode = code;
+
+            const all = [
+                ...appState.curhatList.map(x => ({ ...x, jenisLabel: 'Curhat Dong (Rahasia)' })),
+                ...appState.laporList.map(x => ({ ...x, jenisLabel: 'Lapor! Urgent' })),
+                ...appState.saranList.map(x => ({ ...x, jenisLabel: 'Kritik & Saran' })),
+                ...appState.suratList.map(x => ({ ...x, jenisLabel: 'Surat ke Guru' }))
+            ];
+            const found = all.find(x => x.id.toUpperCase() === code);
+            if (!found) {
+                resBox.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-xs font-bold text-center">Kode tiket "${escapeHTML(code)}" tidak ditemukan.</div>`;
+                return;
+            }
+
+            resBox.innerHTML = `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-violet-200 dark:border-slate-700 space-y-3 fade-in">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 text-xs font-extrabold">${escapeHTML(found.jenisLabel)} • ${escapeHTML(found.id)}</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">${escapeHTML(found.status)}</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Dikirim: ${escapeHTML(found.tanggal)}</p>
+                    <p class="text-sm text-slate-700 dark:text-slate-200">${escapeHTML(found.isi)}</p>
+                    ${found.voiceNote ? `<audio controls src="${found.voiceNote}" class="w-full h-10"></audio>` : ''}
+                    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-fuchsia-500">
+                        <p class="text-xs font-extrabold text-fuchsia-600 dark:text-fuchsia-400 mb-1">Balasan / Solusi Resmi Admin & Guru BK:</p>
+                        <p class="text-sm text-slate-700 dark:text-slate-200">${found.balasan ? escapeHTML(found.balasan) : 'Sedang ditinjau oleh tim Humas / Guru BK. Silakan cek kembali secara berkala.'}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showTicketSuccessModal(code, title, desc) {
+            openModal(`
+                <div class="p-6 text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-500 text-white flex items-center justify-center text-3xl shadow-lg">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="font-display font-black text-xl text-slate-900 dark:text-white">${escapeHTML(title)}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${escapeHTML(desc)}</p>
+                    <div class="p-4 rounded-2xl bg-violet-50 dark:bg-violet-950/40 border-2 border-dashed border-violet-300 dark:border-violet-700">
+                        <p class="text-[11px] font-bold text-slate-500">KODE TIKET ANDA</p>
+                        <p class="font-display font-black text-2xl text-violet-700 dark:text-violet-300 tracking-wider mt-1">${escapeHTML(code)}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="copyTextFallback('${escapeHTML(code)}')" class="flex-1 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 font-extrabold text-xs">Salin Kode</button>
+                        <button onclick="trackTicketCode('${escapeHTML(code)}')" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white font-extrabold text-xs shadow">Lacak Sekarang</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function trackTicketCode(code) {
+            closeModal();
+            appState.lastTrackedCode = code;
+            navigate('lacak');
+            searchTicket(true);
+        }
+
+        // =========================================================================
+        // 10. PANEL ADMIN (PASSWORD: admin123) + SPREADSHEET SYNC + LIVE CONTROL
+        // =========================================================================
+        function openAdminAccess() {
+            if (appState.isAdminLoggedIn) {
+                navigate('admin');
+                return;
+            }
+            openModal(`
+                <div class="p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-black text-lg text-slate-900 dark:text-white">Login Admin Humas 🔐</h3>
+                        <button onclick="closeModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Masukkan kata sandi Admin SAPA MATSAGISA untuk mengelola data live, running text, mading, berita, dan sinkronisasi spreadsheet.</p>
+                    <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                        <input type="password" id="admin-pass-input" required placeholder="Password Admin" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-extrabold text-sm shadow">Masuk Panel Admin</button>
+                    </form>
+                </div>
+            `);
+            setTimeout(() => document.getElementById('admin-pass-input')?.focus(), 100);
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-pass-input').value;
+            if (pass === 'admin123') {
+                appState.isAdminLoggedIn = true;
+                closeModal();
+                updateHeaderInfo();
+                showToast('Selamat datang di Panel Admin Live!', 'success');
+                navigate('admin');
+            } else {
+                showToast('Password salah! Coba lagi.', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            appState.isAdminLoggedIn = false;
+            updateHeaderInfo();
+            showToast('Anda keluar dari Panel Admin.', 'info');
+            navigate('home');
+        }
+
+        function setAdminTab(tab) {
+            appState.adminTab = tab;
+            renderCurrentView();
+        }
+
+        function renderAdminDashboard() {
+            const tabs = [
+                { id: 'overview', label: '📊 Ringkasan & Tiket' },
+                { id: 'mading', label: '🎨 Mading' },
+                { id: 'news', label: '📰 Matsagisa News' },
+                { id: 'pengumuman', label: '📢 Pengumuman' },
+                { id: 'teachers', label: '⭐ Guru & Rating' },
+                { id: 'settings', label: '⚙️ Running Text & Setting' },
+                { id: 'spreadsheet', label: '📑 Spreadsheet Sync' }
+            ];
+
+            let bodyHtml = '';
+            if (appState.adminTab === 'overview') bodyHtml = renderAdminOverview();
+            else if (appState.adminTab === 'mading') bodyHtml = renderAdminMading();
+            else if (appState.adminTab === 'news') bodyHtml = renderAdminNews();
+            else if (appState.adminTab === 'pengumuman') bodyHtml = renderAdminPengumuman();
+            else if (appState.adminTab === 'teachers') bodyHtml = renderAdminTeachers();
+            else if (appState.adminTab === 'settings') bodyHtml = renderAdminSettings();
+            else if (appState.adminTab === 'spreadsheet') bodyHtml = renderAdminSpreadsheet();
+
+            return `
+            <div class="space-y-6 fade-in">
+                <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-violet-900 to-fuchsia-900 text-white p-6 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 text-[11px] font-extrabold">● ${escapeHTML(appState.settings.lastSync)}</span>
+                        <h1 class="font-display text-2xl font-black mt-1">Panel Admin SAPA MATSAGISA</h1>
+                        <p class="text-xs text-violet-200">Semua perubahan langsung tersinkronisasi secara live ke halaman user.</p>
+                    </div>
+                    <button onclick="logoutAdmin()" class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-rose-500 text-xs font-extrabold transition-all">Keluar Admin</button>
+                </div>
+
+                <!-- Admin Tabs -->
+                <div class="flex flex-wrap gap-2">
+                    ${tabs.map(t => `
+                        <button onclick="setAdminTab('${t.id}')" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold transition-all ${appState.adminTab === t.id ? 'bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white shadow' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800'}">
+                            ${t.label}
+                        </button>
+                    `).join('')}
+                </div>
+
+                ${bodyHtml}
+            </div>
+            `;
+        }
+
+        function renderAdminOverview() {
+            const renderList = (title, colName, list, badgeColor) => `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+                    <h3 class="font-display font-black text-base flex items-center justify-between">
+                        <span>${title}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs ${badgeColor}">${list.length} data</span>
+                    </h3>
+                    <div class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                        ${list.map(item => `
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <span class="font-black text-violet-600 dark:text-violet-400">${escapeHTML(item.id)} • ${escapeHTML(item.nama || item.pengirim)} ${item.kelas ? `(${escapeHTML(item.kelas)})` : ''}</span>
+                                    <span class="text-[11px] text-slate-400">${escapeHTML(item.tanggal)}</span>
+                                </div>
+                                ${item.guruTujuan ? `<p class="text-xs font-bold text-cyan-600">Kepada: ${escapeHTML(item.guruTujuan)} (${escapeHTML(item.jenis)})</p>` : ''}
+                                ${item.lokasi ? `<p class="text-xs font-bold text-rose-600">Lokasi: ${escapeHTML(item.lokasi)} • ${escapeHTML(item.kategori)}</p>` : ''}
+                                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200">${escapeHTML(item.isi)}</p>
+                                ${item.voiceNote ? `
+                                    <div class="p-2.5 rounded-xl bg-fuchsia-50 dark:bg-fuchsia-950/40 border border-fuchsia-200 dark:border-fuchsia-800">
+                                        <p class="text-[11px] font-extrabold text-fuchsia-700 dark:text-fuchsia-300 mb-1">🎙️ Voice Note Siswa (${item.voiceDuration || 0} dtk):</p>
+                                        <audio controls src="${item.voiceNote}" class="w-full h-9"></audio>
+                                    </div>
+                                ` : ''}
+                                <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                                    <select id="status-${colName}-${item.id}" class="px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                        <option value="Menunggu" ${item.status === 'Menunggu' || item.status === 'Menunggu Solusi' ? 'selected' : ''}>Menunggu</option>
+                                        <option value="Diproses" ${item.status === 'Diproses' || item.status === 'Prioritas Urgent' ? 'selected' : ''}>Diproses</option>
+                                        <option value="Selesai" ${item.status === 'Selesai' || item.status === 'Sudah Dibalas' ? 'selected' : ''}>Selesai</option>
+                                    </select>
+                                    <input type="text" id="reply-${colName}-${item.id}" value="${escapeHTML(item.balasan || '')}" placeholder="Tulis solusi / balasan resmi..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">
+                                    <button onclick="saveTicketReply('${colName}', '${item.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold">Simpan</button>
+                                    <button onclick="deleteTicketItem('${colName}', '${item.id}')" class="px-3 py-2 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 text-xs font-extrabold"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+                        `).join('') || '<p class="text-xs text-slate-400 text-center py-6">Belum ada data masuk.</p>'}
+                    </div>
+                </div>
+            `;
+
+            return `
+            <div class="grid lg:grid-cols-2 gap-6">
+                ${renderList('💬 Curhat Dong (Rahasia & VN)', 'curhat', appState.curhatList, 'bg-fuchsia-100 text-fuchsia-700')}
+                ${renderList('🚨 Lapor! Urgent', 'lapor', appState.laporList, 'bg-rose-100 text-rose-700')}
+                ${renderList('💡 Kritik & Saran', 'saran', appState.saranList, 'bg-amber-100 text-amber-700')}
+                ${renderList('✉️ Surat Digital ke Guru', 'surat', appState.suratList, 'bg-cyan-100 text-cyan-700')}
+            </div>
+            `;
+        }
+
+        async function saveTicketReply(colName, id) {
+            const listMap = { curhat: 'curhatList', lapor: 'laporList', saran: 'saranList', surat: 'suratList' };
+            const list = appState[listMap[colName]];
+            const item = list?.find(x => x.id === id);
+            if (!item) return;
+            const val = document.getElementById(`reply-${colName}-${id}`)?.value.trim() || '';
+            const statusVal = document.getElementById(`status-${colName}-${id}`)?.value || (val ? 'Selesai' : 'Diproses');
+            item.balasan = val;
+            item.status = statusVal;
+            await saveToCloud(colName, id, item);
+            broadcastLocalSync(colName);
+            showToast(`Balasan & status tiket ${id} tersimpan live!`, 'success');
+            renderCurrentView();
+        }
+
+        async function deleteTicketItem(colName, id) {
+            const listMap = { curhat: 'curhatList', lapor: 'laporList', saran: 'saranList', surat: 'suratList' };
+            appState[listMap[colName]] = appState[listMap[colName]].filter(x => x.id !== id);
+            await deleteFromCloud(colName, id);
+            broadcastLocalSync(colName);
+            showToast('Tiket dihapus.', 'info');
+            renderCurrentView();
+        }
+
+        // --- ADMIN: MADING MATSAGISA ---
+        function renderAdminMading() {
+            return `
+            <div class="grid lg:grid-cols-12 gap-6">
+                <form onsubmit="addMadingFlyer(event)" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-4 h-fit">
+                    <h3 class="font-display font-black text-lg">Upload Flyer Mading Matsagisa</h3>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Judul Flyer / Aktivitas <span class="text-rose-500">*</span></label>
+                        <input type="text" id="mading-judul" required placeholder="Contoh: Kegiatan Pramuka Jumat Sore" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Kategori</label>
+                        <select id="mading-kategori" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                            <option value="Daily Activity">Daily Activity</option>
+                            <option value="Poster Kegiatan">Poster Kegiatan</option>
+                            <option value="Prestasi Siswa">Prestasi Siswa</option>
+                            <option value="Karya Siswa">Karya Siswa</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Upload Gambar Flyer (JPG/PNG)</label>
+                        <input type="file" id="mading-file" accept="image/*" onchange="handleMadingFileUpload(event)" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-fuchsia-100 file:text-fuchsia-700">
+                        <p id="mading-upload-status" class="text-[11px] text-slate-400 mt-1">Atau tempel URL gambar di bawah.</p>
+                        <img id="mading-img-preview" class="hidden mt-2 w-full max-h-44 object-cover rounded-2xl border border-fuchsia-200" alt="Pratinjau Flyer">
+                        <input type="url" id="mading-url" placeholder="https://... (opsional)" class="mt-2 w-full px-3.5 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Caption / Deskripsi <span class="text-rose-500">*</span></label>
+                        <textarea id="mading-caption" rows="3" required placeholder="Ceritakan sedikit tentang flyer ini..." class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-pink-500 text-white font-extrabold text-sm shadow">Tayangkan ke Mading Live</button>
+                </form>
+
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-3">
+                    <h3 class="font-display font-black text-lg">Daftar Flyer Tayang (${appState.madingList.length})</h3>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        ${appState.madingList.map(m => `
+                            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex gap-3 items-center">
+                                <img src="${escapeHTML(m.imageUrl)}" onerror="this.src='https://placehold.co/200x200/ec4899/ffffff?text=MADING'" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-[10px] font-extrabold text-fuchsia-600">${escapeHTML(m.kategori)}</p>
+                                    <p class="font-bold text-xs truncate">${escapeHTML(m.judul)}</p>
+                                    <button onclick="deleteMadingFlyer('${m.id}')" class="mt-1.5 text-[11px] font-extrabold text-rose-500 hover:underline">Hapus Flyer</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        async function handleMadingFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const statusEl = document.getElementById('mading-upload-status');
+            const previewEl = document.getElementById('mading-img-preview');
+            try {
+                if (statusEl) statusEl.textContent = 'Mengompresi gambar flyer...';
+                pendingMadingImage = await compressImageFile(file, 900, 0.74);
+                if (statusEl) statusEl.innerHTML = '<span class="text-emerald-600 font-bold">Gambar flyer siap diunggah!</span>';
+                if (previewEl) { previewEl.src = pendingMadingImage; previewEl.classList.remove('hidden'); }
+            } catch (err) {
+                pendingMadingImage = '';
+                showToast(err.message, 'error');
+            }
+        }
+
+        async function addMadingFlyer(e) {
+            e.preventDefault();
+            const urlVal = document.getElementById('mading-url').value.trim();
+            const imageUrl = pendingMadingImage || urlVal || 'https://placehold.co/800x1000/ec4899/ffffff?text=MADING+MATSAGISA';
+            const id = 'M' + Date.now();
+            const newItem = {
+                id,
+                createdAt: Date.now(),
+                judul: document.getElementById('mading-judul').value.trim(),
+                kategori: document.getElementById('mading-kategori').value,
+                caption: document.getElementById('mading-caption').value.trim(),
+                tanggal: getCurrentTimestamp().split(',')[0],
+                imageUrl
+            };
+            appState.madingList.unshift(newItem);
+            await saveToCloud('mading', id, newItem);
+            broadcastLocalSync('mading');
+            pendingMadingImage = '';
+            e.target.reset();
+            showToast('Flyer Mading Matsagisa tayang live!', 'success');
+            renderCurrentView();
+        }
+
+        async function deleteMadingFlyer(id) {
+            appState.madingList = appState.madingList.filter(m => m.id !== id);
+            await deleteFromCloud('mading', id);
+            broadcastLocalSync('mading');
+            showToast('Flyer mading dihapus.', 'info');
+            renderCurrentView();
+        }
+
+        // --- ADMIN: MATSAGISA NEWS ---
+        function renderAdminNews() {
+            return `
+            <div class="grid lg:grid-cols-12 gap-6">
+                <form onsubmit="addNewsArticle(event)" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-3.5 h-fit">
+                    <h3 class="font-display font-black text-lg">Terbitkan Berita Matsagisa News</h3>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Judul Berita <span class="text-rose-500">*</span></label>
+                        <input type="text" id="news-judul" required placeholder="Judul berita harian madrasah..." class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Kategori</label>
+                            <select id="news-kategori" class="w-full px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                <option value="Berita Madrasah">Berita Madrasah</option>
+                                <option value="Prestasi">Prestasi</option>
+                                <option value="Kegiatan OSIM">Kegiatan OSIM</option>
+                                <option value="Liputan Khusus">Liputan Khusus</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Penulis</label>
+                            <input type="text" id="news-penulis" value="Tim Humas MATSAGISA" class="w-full px-3 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Upload Foto Berita (JPG/PNG)</label>
+                        <input type="file" id="news-file" accept="image/*" onchange="handleNewsFileUpload(event)" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-100 file:text-indigo-700">
+                        <p id="news-upload-status" class="text-[11px] text-slate-400 mt-1">Atau isi URL foto di bawah.</p>
+                        <img id="news-img-preview" class="hidden mt-2 w-full max-h-40 object-cover rounded-2xl border border-indigo-200" alt="Pratinjau Foto Berita">
+                        <input type="url" id="news-url" placeholder="https://... (opsional)" class="mt-1.5 w-full px-3.5 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Ringkasan Singkat <span class="text-rose-500">*</span></label>
+                        <input type="text" id="news-ringkasan" required placeholder="Ringkasan 1-2 kalimat..." class="w-full px-3.5 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Isi Berita Lengkap <span class="text-rose-500">*</span></label>
+                        <textarea id="news-isi" rows="4" required placeholder="Tuliskan isi berita harian..." class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-extrabold text-sm shadow">Terbitkan Berita Live</button>
+                </form>
+
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-3">
+                    <h3 class="font-display font-black text-lg">Berita Terbit (${appState.newsList.length})</h3>
+                    <div class="space-y-3">
+                        ${appState.newsList.map(n => `
+                            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex gap-3 items-center">
+                                <img src="${escapeHTML(n.imageUrl)}" onerror="this.src='https://placehold.co/300x200/6366f1/ffffff?text=NEWS'" class="w-20 h-16 rounded-xl object-cover shrink-0">
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-[10px] font-extrabold text-indigo-600">${escapeHTML(n.kategori)} • ${escapeHTML(n.tanggal)}</p>
+                                    <p class="font-bold text-xs sm:text-sm truncate">${escapeHTML(n.judul)}</p>
+                                    <button onclick="deleteNewsArticle('${n.id}')" class="mt-1 text-[11px] font-extrabold text-rose-500 hover:underline">Hapus Berita</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        async function handleNewsFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const statusEl = document.getElementById('news-upload-status');
+            const previewEl = document.getElementById('news-img-preview');
+            try {
+                if (statusEl) statusEl.textContent = 'Mengompresi foto berita...';
+                pendingNewsImage = await compressImageFile(file, 960, 0.74);
+                if (statusEl) statusEl.innerHTML = '<span class="text-emerald-600 font-bold">Foto berita siap diterbitkan!</span>';
+                if (previewEl) { previewEl.src = pendingNewsImage; previewEl.classList.remove('hidden'); }
+            } catch (err) {
+                pendingNewsImage = '';
+                showToast(err.message, 'error');
+            }
+        }
+
+        async function addNewsArticle(e) {
+            e.preventDefault();
+            const urlVal = document.getElementById('news-url').value.trim();
+            const imageUrl = pendingNewsImage || urlVal || 'https://placehold.co/1200x630/6366f1/ffffff?text=MATSAGISA+NEWS';
+            const id = 'N' + Date.now();
+            const newItem = {
+                id,
+                createdAt: Date.now(),
+                judul: document.getElementById('news-judul').value.trim(),
+                kategori: document.getElementById('news-kategori').value,
+                penulis: document.getElementById('news-penulis').value.trim() || 'Tim Humas MATSAGISA',
+                ringkasan: document.getElementById('news-ringkasan').value.trim(),
+                isi: document.getElementById('news-isi').value.trim(),
+                tanggal: getCurrentTimestamp().split(',')[0],
+                imageUrl
+            };
+            appState.newsList.unshift(newItem);
+            await saveToCloud('news', id, newItem);
+            broadcastLocalSync('news');
+            pendingNewsImage = '';
+            e.target.reset();
+            showToast('Berita Matsagisa News terbit live!', 'success');
+            renderCurrentView();
+        }
+
+        async function deleteNewsArticle(id) {
+            appState.newsList = appState.newsList.filter(n => n.id !== id);
+            await deleteFromCloud('news', id);
+            broadcastLocalSync('news');
+            showToast('Berita dihapus.', 'info');
+            renderCurrentView();
+        }
+
+        // --- ADMIN: PENGUMUMAN ---
+        function renderAdminPengumuman() {
+            return `
+            <div class="grid lg:grid-cols-12 gap-6">
+                <form onsubmit="addAnnouncement(event)" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-4 h-fit">
+                    <h3 class="font-display font-black text-lg">Buat Pengumuman Madrasah</h3>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Judul Pengumuman <span class="text-rose-500">*</span></label>
+                        <input type="text" id="ann-judul" required placeholder="Contoh: Jadwal Penilaian Akhir Semester" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Kategori</label>
+                            <input type="text" id="ann-kategori" required value="Akademik" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Prioritas</label>
+                            <select id="ann-prioritas" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                                <option value="Penting">Penting (Merah)</option>
+                                <option value="Info" selected>Info Biasa</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Isi Pengumuman <span class="text-rose-500">*</span></label>
+                        <textarea id="ann-isi" rows="4" required placeholder="Detail pengumuman resmi..." class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+                    </div>
+                    <label class="flex items-center gap-2 p-3 rounded-2xl bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800 text-xs font-bold text-teal-800 dark:text-teal-300 cursor-pointer">
+                        <input type="checkbox" id="ann-push-running" class="w-4 h-4 accent-teal-600 rounded">
+                        <span>Sekaligus tampilkan di Running Text atas secara live</span>
+                    </label>
+                    <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-extrabold text-sm shadow">Terbitkan Pengumuman Live</button>
+                </form>
+
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-3">
+                    <h3 class="font-display font-black text-lg">Daftar Pengumuman (${appState.announcements.length})</h3>
+                    ${appState.announcements.map(a => `
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-start justify-between gap-3">
+                            <div>
+                                <span class="text-[10px] font-extrabold text-emerald-600">${escapeHTML(a.prioritas || 'Info')} • ${escapeHTML(a.kategori)} • ${escapeHTML(a.tanggal)}</span>
+                                <h4 class="font-bold text-sm">${escapeHTML(a.judul)}</h4>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${escapeHTML(a.isi)}</p>
+                            </div>
+                            <button onclick="deleteAnnouncement('${a.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        async function addAnnouncement(e) {
+            e.preventDefault();
+            const id = 'A' + Date.now();
+            const judul = document.getElementById('ann-judul').value.trim();
+            const kategori = document.getElementById('ann-kategori').value.trim();
+            const prioritas = document.getElementById('ann-prioritas').value;
+            const isi = document.getElementById('ann-isi').value.trim();
+            const pushToRunning = document.getElementById('ann-push-running')?.checked;
+
+            const newAnn = { id, createdAt: Date.now(), judul, kategori, prioritas, tanggal: getCurrentTimestamp().split(',')[0], isi };
+            appState.announcements.unshift(newAnn);
+            await saveToCloud('announcements', id, newAnn);
+
+            if (pushToRunning) {
+                appState.settings.runningTextEnabled = true;
+                appState.settings.bannerText = `[${prioritas.toUpperCase()} - ${kategori}] ${judul}: ${isi}`;
+                if (prioritas === 'Penting') appState.settings.runningTextTheme = 'urgent';
+                await saveToCloud('settings', 'main', appState.settings);
+                updateHeaderInfo();
+            }
+
+            broadcastLocalSync('announcements');
+            e.target.reset();
+            showToast(pushToRunning ? 'Pengumuman terbit live & tampil di Running Text!' : 'Pengumuman terbit live!', 'success');
+            renderCurrentView();
+        }
+
+        async function deleteAnnouncement(id) {
+            appState.announcements = appState.announcements.filter(a => a.id !== id);
+            await deleteFromCloud('announcements', id);
+            broadcastLocalSync('announcements');
+            showToast('Pengumuman dihapus.', 'info');
+            renderCurrentView();
+        }
+
+        // --- ADMIN: GURU & RESET RATING ---
+        function renderAdminTeachers() {
+            return `
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-display font-black text-lg">Daftar 33 Guru Resmi & Statistik Rating</h3>
+                        <p class="text-xs text-slate-500">Semua guru dimulai dari rating 0. Admin dapat mereset seluruh rating kembali ke 0.</p>
+                    </div>
+                    <button onclick="resetAllTeacherRatings()" class="px-4 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold shadow">Reset Semua Rating ke 0</button>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[520px] overflow-y-auto pr-1">
+                    ${appState.teachers.map(t => `
+                        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="font-bold text-xs truncate">${escapeHTML(t.nama)}</p>
+                                <p class="text-[11px] text-slate-400 truncate">${escapeHTML(t.mapel)}</p>
+                            </div>
+                            <span class="shrink-0 px-2.5 py-1 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-black">⭐ ${getTeacherAvg(t)} (${t.ratings?.length || 0})</span>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        async function resetAllTeacherRatings() {
+            const promises = appState.teachers.map(t => {
+                t.ratings = [];
+                t.reviews = [];
+                return saveToCloud('teachers', t.id, t);
+            });
+            await Promise.all(promises);
+            broadcastLocalSync('teachers');
+            showToast('Semua rating guru berhasil direset ke 0 secara live!', 'success');
+            renderCurrentView();
+        }
+
+        // --- ADMIN: RUNNING TEXT & PENGATURAN APLIKASI ---
+        function renderAdminSettings() {
+            return `
+            <form onsubmit="saveAppSettings(event)" class="max-w-3xl bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                <h3 class="font-display font-black text-lg">Custom Running Text & Pengaturan Aplikasi Live</h3>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Nama Aplikasi</label>
+                        <input type="text" id="set-app-name" value="${escapeHTML(appState.settings.appName)}" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Nama Madrasah</label>
+                        <input type="text" id="set-school-name" value="${escapeHTML(appState.settings.schoolName)}" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1">Nomor WhatsApp Humas (format 628...)</label>
+                    <input type="text" id="set-wa" value="${escapeHTML(appState.settings.whatsapp)}" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                </div>
+
+                <!-- CUSTOM RUNNING TEXT BOX -->
+                <div class="p-4 rounded-2xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold text-violet-800 dark:text-violet-300">Custom Running Text (Teks Berjalan Atas)</label>
+                        <label class="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+                            <input type="checkbox" id="set-running-enabled" ${appState.settings.runningTextEnabled !== false ? 'checked' : ''} class="w-4 h-4 accent-violet-600 rounded">
+                            <span>Aktifkan</span>
+                        </label>
+                    </div>
+                    <textarea id="set-banner" rows="2" oninput="previewRunningTextLive()" class="w-full px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-violet-200 dark:border-slate-700 text-sm">${escapeHTML(appState.settings.bannerText)}</textarea>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold mb-1">Kecepatan (detik / putaran)</label>
+                            <input type="number" id="set-running-speed" min="8" max="60" value="${Number(appState.settings.runningTextSpeed) || 24}" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-violet-200 dark:border-slate-700 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold mb-1">Tema Warna Pita Running Text</label>
+                            <select id="set-running-theme" onchange="previewRunningTextLive()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-violet-200 dark:border-slate-700 text-xs font-bold">
+                                <option value="violet" ${(appState.settings.runningTextTheme || 'violet') === 'violet' ? 'selected' : ''}>Remaja Violet-Fuchsia</option>
+                                <option value="ocean" ${appState.settings.runningTextTheme === 'ocean' ? 'selected' : ''}>Fresh Ocean Blue-Cyan</option>
+                                <option value="sunset" ${appState.settings.runningTextTheme === 'sunset' ? 'selected' : ''}>Vibrant Sunset Orange</option>
+                                <option value="emerald" ${appState.settings.runningTextTheme === 'emerald' ? 'selected' : ''}>Madrasah Emerald-Lime</option>
+                                <option value="urgent" ${appState.settings.runningTextTheme === 'urgent' ? 'selected' : ''}>Info Penting (Merah)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="admin-running-preview" class="rounded-xl bg-gradient-to-r ${RUNNING_TEXT_THEMES[appState.settings.runningTextTheme] || RUNNING_TEXT_THEMES.violet} text-white text-xs py-2 px-3 font-semibold overflow-hidden">
+                        <span id="admin-running-preview-text" class="block truncate">${escapeHTML(appState.settings.bannerText)}</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-extrabold text-sm shadow">Simpan & Sinkronkan Live Sekarang</button>
+            </form>
+            `;
+        }
+
+        function previewRunningTextLive() {
+            const text = document.getElementById('set-banner')?.value || '';
+            const theme = document.getElementById('set-running-theme')?.value || 'violet';
+            const box = document.getElementById('admin-running-preview');
+            const label = document.getElementById('admin-running-preview-text');
+            if (label) label.textContent = text || 'Pratinjau Running Text...';
+            if (box) {
+                const grad = RUNNING_TEXT_THEMES[theme] || RUNNING_TEXT_THEMES.violet;
+                box.className = `rounded-xl bg-gradient-to-r ${grad} text-white text-xs py-2 px-3 font-semibold overflow-hidden`;
+            }
+        }
+
+        async function saveAppSettings(e) {
+            e.preventDefault();
+            appState.settings.appName = document.getElementById('set-app-name').value.trim() || 'SAPA MATSAGISA';
+            appState.settings.schoolName = document.getElementById('set-school-name').value.trim() || 'MTs. Negeri 1 Boalemo';
+            appState.settings.whatsapp = document.getElementById('set-wa').value.trim();
+            appState.settings.bannerText = document.getElementById('set-banner').value.trim();
+            appState.settings.runningTextEnabled = document.getElementById('set-running-enabled')?.checked ?? true;
+            appState.settings.runningTextSpeed = Number(document.getElementById('set-running-speed')?.value) || 24;
+            appState.settings.runningTextTheme = document.getElementById('set-running-theme')?.value || 'violet';
+
+            await saveToCloud('settings', 'main', appState.settings);
+            broadcastLocalSync('settings');
+            updateHeaderInfo();
+            showToast('Running Text & Pengaturan langsung tersinkronisasi live!', 'success');
+            renderCurrentView();
+        }
+
+        // --- ADMIN: SPREADSHEET SYNC & EXPORT (.XLS / .CSV / GOOGLE SHEETS) ---
+        function renderAdminSpreadsheet() {
+            return `
+            <div class="grid lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+                    <h3 class="font-display font-black text-lg">Unduh Rekap ke Spreadsheet (Excel / CSV)</h3>
+                    <p class="text-xs text-slate-500">Ekspor seluruh data Curhat, Lapor, Saran, Surat, dan Rating Guru secara akurat ke file Spreadsheet.</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="exportAllToCSV()" class="py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow">Unduh Rekap .CSV</button>
+                        <button onclick="exportAllToExcel()" class="py-3 px-4 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow">Unduh Rekap .XLS</button>
+                    </div>
+                </div>
+
+                <form onsubmit="saveSheetWebhook(event)" class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+                    <h3 class="font-display font-black text-lg">Sinkronisasi Live Google Sheets (Apps Script)</h3>
+                    <p class="text-xs text-slate-500">Tempel URL Web App Google Apps Script agar setiap data baru otomatis terkirim ke Google Spreadsheet madrasah.</p>
+                    <input type="url" id="sheet-webhook-url" value="${escapeHTML(appState.settings.sheetWebhookUrl || '')}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                        <input type="checkbox" id="sheet-auto-push" ${appState.settings.autoPushSheet ? 'checked' : ''} class="w-4 h-4 accent-emerald-600">
+                        <span>Otomatis kirim ke Google Sheets setiap ada data masuk</span>
+                    </label>
+                    <div class="flex gap-2">
+                        <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-extrabold shadow">Simpan Webhook</button>
+                        <button type="button" onclick="pushAllToGoogleSheet()" class="px-4 py-2.5 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">Sinkron Semua</button>
+                    </div>
+                </form>
+            </div>
+            `;
+        }
+
+        async function saveSheetWebhook(e) {
+            e.preventDefault();
+            appState.settings.sheetWebhookUrl = document.getElementById('sheet-webhook-url').value.trim();
+            appState.settings.autoPushSheet = document.getElementById('sheet-auto-push').checked;
+            await saveToCloud('settings', 'main', appState.settings);
+            broadcastLocalSync('settings');
+            showToast('Pengaturan Google Sheets Webhook tersimpan!', 'success');
+        }
+
+        async function triggerAutoSheetPush(type, payload) {
+            if (!appState.settings.autoPushSheet || !appState.settings.sheetWebhookUrl) return;
+            try {
+                await fetch(appState.settings.sheetWebhookUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type, payload, syncedAt: getCurrentTimestamp() })
+                });
+            } catch (err) {
+                console.warn('Auto sheet push error:', err);
+            }
+        }
+
+        async function pushAllToGoogleSheet() {
+            if (!appState.settings.sheetWebhookUrl) {
+                showToast('Masukkan URL Google Sheets Webhook terlebih dahulu.', 'error');
+                return;
+            }
+            try {
+                await fetch(appState.settings.sheetWebhookUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        type: 'FULL_SYNC',
+                        curhat: appState.curhatList.map(c => ({ ...c, voiceNote: c.voiceNote ? '[Voice Note]' : '' })),
+                        lapor: appState.laporList,
+                        saran: appState.saranList,
+                        surat: appState.suratList,
+                        teachers: appState.teachers.map(t => ({ nama: t.nama, mapel: t.mapel, avgRating: getTeacherAvg(t), totalVotes: t.ratings?.length || 0 }))
+                    })
+                });
+                showToast('Sinkronisasi massal terkirim ke Google Sheets!', 'success');
+            } catch (_) {
+                showToast('Gagal menghubungi Google Sheets.', 'error');
+            }
+        }
+
+        function buildExportRows() {
+            const rows = [['Kategori', 'Kode/ID', 'Tanggal', 'Pengirim', 'Detail/Tujuan', 'Isi', 'Status', 'Balasan']];
+            appState.curhatList.forEach(c => rows.push(['Curhat Dong', c.id, c.tanggal, `${c.nama} (${c.kelas})`, c.topik, c.isi, c.status, c.balasan]));
+            appState.laporList.forEach(l => rows.push(['Lapor Urgent', l.id, l.tanggal, `${l.nama} (${l.peran})`, `${l.kategori} - ${l.lokasi}`, l.isi, l.status, l.balasan]));
+            appState.saranList.forEach(s => rows.push(['Kritik & Saran', s.id, s.tanggal, `${s.nama} (${s.peran})`, s.bidang, s.isi, s.status, s.balasan]));
+            appState.suratList.forEach(s => rows.push(['Surat Guru', s.id, s.tanggal, s.pengirim, `${s.jenis} -> ${s.guruTujuan}`, s.isi, s.status, s.balasan]));
+            appState.teachers.forEach(t => rows.push(['Rating Guru', t.id, '-', t.nama, t.mapel, `Rating: ${getTeacherAvg(t)} (${t.ratings?.length || 0} suara)`, 'Aktif', '-']));
+            return rows;
+        }
+
+        function exportAllToCSV() {
+            const rows = buildExportRows();
+            const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Rekap_SAPA_MATSAGISA_${Date.now()}.csv`;
+            a.click();
+            showToast('File CSV Spreadsheet berhasil diunduh!', 'success');
+        }
+
+        function exportAllToExcel() {
+            const rows = buildExportRows();
+            const tableHtml = `<table>${rows.map(r => `<tr>${r.map(c => `<td>${escapeHTML(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+            const blob = new Blob(['\uFEFF' + tableHtml], { type: 'application/vnd.ms-excel' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Rekap_SAPA_MATSAGISA_${Date.now()}.xls`;
+            a.click();
+            showToast('File Excel (.xls) berhasil diunduh!', 'success');
+        }
+
+        // =========================================================================
+        // 11. EXPOSE FUNCTIONS TO GLOBAL WINDOW & INITIALIZE APP
+        // =========================================================================
+        Object.assign(window, {
+            appState,
+            trackTicketCode,
+            navigate,
+            toggleDarkMode,
+            openAdminAccess,
+            handleAdminLogin,
+            logoutAdmin,
+            setAdminTab,
+            closeModal,
+            copyTextFallback,
+            toggleVoiceRecording,
+            clearVoiceRecording,
+            submitCurhat,
+            submitLapor,
+            submitSaran,
+            updateSuratPreview,
+            submitSurat,
+            setTeacherSearch,
+            setTeacherMapelFilter,
+            openRateTeacherModal,
+            selectStar,
+            submitTeacherRating,
+            setMadingFilter,
+            openMadingLightbox,
+            setNewsFilter,
+            openNewsDetailModal,
+            searchTicket,
+            saveTicketReply,
+            deleteTicketItem,
+            handleMadingFileUpload,
+            addMadingFlyer,
+            deleteMadingFlyer,
+            handleNewsFileUpload,
+            addNewsArticle,
+            deleteNewsArticle,
+            addAnnouncement,
+            deleteAnnouncement,
+            resetAllTeacherRatings,
+            previewRunningTextLive,
+            saveAppSettings,
+            saveSheetWebhook,
+            pushAllToGoogleSheet,
+            exportAllToCSV,
+            exportAllToExcel
+        });
+
+        // Boot Application
+        try {
+            if (localStorage.getItem(THEME_STORAGE_KEY) === '1') {
+                appState.darkMode = true;
+                document.documentElement.classList.add('dark');
+                const icon = document.getElementById('theme-icon');
+                if (icon) icon.className = 'fa-solid fa-sun text-sm';
+            }
+        } catch (_) {}
+        loadOfflineCache();
+        updateHeaderInfo();
+        updateActiveNav();
+        renderCurrentView();
+        initCloudSync();
+    </script>
+</body>
+</html>
